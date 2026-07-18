@@ -1,0 +1,21 @@
+Maintain the hero section style but change the content to Headline: Stop Being a Best-Kept Secret. Sub-headline: Visibl Digital helps brands turn dormant online spaces into active, thriving customer communities.
+
+Change the services offered into the following services for now. Make sure the icon are not generic ai icons like the ones used, use The Services Section Headline: Specialized Visibility Services Body: You run the business; we make sure people see it.
+
+Social Media Management: Keeping your pages active, engaging, and growing so you stay top-of-mind with your customers.
+
+Content Production: High-quality, custom visuals and posts tailored specifically to your brand’s voice and audience.
+
+Website SEO & Copy: Sharpening your website's messaging and search ranking so when people look for you, they actually find you.
+
+Google Business & Review Management: Optimizing your local footprint and managing your reputation to turn searchers into buyers.
+
+After the services section, put the current hero section online scanning section functionality. Also make sure when the form is submitted increase the scanning time to about 20-30 seconds scanning to convince the customer it is really scanning the the onlne presence. Also in the pop up form, change the reply time from 48 hrs to 24 hrs. Make sure when the filled form is submitted to my email, the headline is the url which was filled a step ealier, so add a logic of submitting the form information with the business url as the key infomation. I will then run the url locally in the online presence tool i have developed offline before mailing the information back. The form should be submitted to info@visibl.digital.
+
+The About Section Headline: Who is Behind Visibl Digital? Body: Hi, I'm Joshua. I specialize in helping founders step back from the day-to-day grind of managing their digital presence. My goal is simple: handle the heavy lifting of your online visibility so you can focus entirely on running and expanding your business.
+
+Add sliding testimonials from my clients
+
+Final CTA section: Headline: Ready to Get Visible? Body: No pushy sales calls. Just clear communication and actual results. CTA Button: Email Me Directly (Note: Link this directly to mailto:josh@visibl.digital).
+
+The Footer /

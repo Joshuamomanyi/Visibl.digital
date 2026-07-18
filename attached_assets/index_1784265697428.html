@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visibl Agency — Premium Growth & Online Presence Execution</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"DM Sans"', 'sans-serif'],
+          syne: ['Syne', 'sans-serif'],
+        },
+        colors: {
+          brandBg: '#060810',
+          surface: '#0c0f18',
+          surface2: '#131825',
+          surface3: '#1a2133',
+          brandText: '#eef0f6',
+          muted: '#6b7494',
+          skyCustom: '#38bdf8',
+          sky2Custom: '#0ea5e9',
+          violetCustom: '#7c5cfc',
+          greenCustom: '#22d17a',
+          amberCustom: '#f5a623',
+        },
+        letterSpacing: {
+          tighterCustom: '-.04em',
+          tightCustom: '-.03em',
+        }
+      }
+    }
+  }
+</script>
+<style>
+:root {
+  --bg: #060810;
+  --surface: #0c0f18;
+  --surface2: #131825;
+  --surface3: #1a2133;
+  --border: rgba(255, 255, 255, 0.06);
+  --border2: rgba(255, 255, 255, 0.11);
+  --text: #eef0f6;
+  --muted: #6b7494;
+  --sky: #38bdf8;
+  --sky2: #0ea5e9;
+  --sky-dim: rgba(56, 189, 248, 0.11);
+  --sky-border: rgba(56, 189, 248, 0.28);
+  --violet: #7c5cfc;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+@media (pointer: fine) {
+  #cur {position:fixed;width:9px;height:9px;background:var(--sky);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:transform .1s,width .18s,height .18s}
+  #cur-ring{position:fixed;width:34px;height:34px;border:1.5px solid rgba(56,189,248,.38);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .22s,height .22s}
+  body { cursor: none; }
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  opacity: .4;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(rgba(56, 189, 248, .022) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, .022) 1px, transparent 1px);
+  background-size: 56px 56px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.grad-text {
+  background: linear-gradient(135deg, var(--sky) 0%, var(--violet) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.logo-text-grad {
+  background: linear-gradient(135deg, #fff 20%, var(--sky));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.premium-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: background .25s, border-color .25s, transform .22s, box-shadow .25s;
+}
+
+.premium-card:hover {
+  background: linear-gradient(135deg, rgba(56, 189, 248, .11) 0%, rgba(56, 189, 248, .03) 100%) !important;
+  border-color: var(--sky-border) !important;
+  box-shadow: 0 0 28px rgba(56, 189, 248, .09);
+  transform: translateY(-3px);
+}
+
+.featured-plan-card {
+  border-color: var(--sky);
+  background: linear-gradient(135deg, rgba(56, 189, 248, .05) 0%, var(--surface) 100%);
+  transition: background .25s, border-color .25s, transform .22s, box-shadow .25s;
+}
+
+.featured-plan-card:hover {
+  background: linear-gradient(135deg, rgba(56, 189, 248, .18) 0%, rgba(124, 92, 252, .07) 100%) !important;
+  border-color: var(--sky) !important;
+  box-shadow: 0 0 40px rgba(56, 189, 248, .16);
+  transform: translateY(-4px);
+}
+
+@keyframes pulse-custom {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .5; transform: scale(1.1); }
+}
+
+.dot-pulse {
+  animation: pulse-custom 2s infinite;
+}
+
+.tab-btn.active {
+  background: rgba(56, 189, 248, 0.11);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #eef0f6;
+}
+</style>
+</head>
+<body class="relative antialiased">
+
+<div id="cur" class="hidden md:block"></div>
+<div id="cur-ring" class="hidden md:block"></div>
+
+<div class="absolute top-[4%] left-1/2 -translate-x-1/2 w-[320px] sm:w-[560px] h-[320px] sm:h-[560px] rounded-full pointer-events-none blur-[60px] sm:blur-[80px] bg-[radial-gradient(circle,rgba(56,189,248,0.09)_0%,transparent_70%)] z-0"></div>
+<div class="absolute top-[35%] right-[2%] w-[260px] sm:w-[380px] h-[260px] sm:h-[380px] rounded-full pointer-events-none blur-[80px] bg-[radial-gradient(circle,rgba(124,92,252,0.07)_0%,transparent_70%)] z-0"></div>
+
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 md:px-12 py-4 flex items-center justify-between border-b border-[rgba(255,255,255,0.06)] bg-[rgba(6,8,16,0.82)] backdrop-blur-[24px]">
+  <a href="index.html" class="flex items-center gap-2">
+    <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-[#0ea5e9] to-[#7c5cfc] flex items-center justify-center">
+      <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 12h22M12 2v20"/></svg>
+    </div>
+    <span class="font-syne text-[18px] sm:text-[19px] font-extrabold tracking-tightCustom logo-text-grad">Visibl Digital</span>
+  </a>
+  
+  <div class="hidden lg:flex items-center gap-7">
+    <a href="index.html#services-matrix" class="text-sm text-muted hover:text-brandText transition-colors duration-200">Services</a>
+    <a href="index.html#how-it-works" class="text-sm text-muted hover:text-brandText transition-colors duration-200">How It Works</a>
+    <a href="blog.html" class="text-sm text-muted hover:text-brandText transition-colors duration-200">Blogs</a>
+    <a href="pricing.html" class="text-sm text-muted hover:text-brandText transition-colors duration-200">Pricing</a>
+    <div class="h-4 w-[1px] bg-[rgba(255,255,255,0.15)]"></div>
+    <a href="visibl.html" class="text-sm text-skyCustom font-medium flex items-center gap-1.5 hover:text-white transition-colors duration-200">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      Visibl Score & Audit Tool
+    </a>
+  </div>
+
+  <div class="hidden sm:flex items-center gap-3.5">
+    <a href="https://www.linkedin.com/in/joshua-momanyi-a5b19a261/" target="_blank" rel="noopener" class="text-muted hover:text-[#0a66c2] transition-colors duration-200" aria-label="LinkedIn Profile">
+      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+    </a>
+    <a href="index.html#hero-audit" class="text-[12px] sm:text-[13px] font-medium px-4 sm:px-[18px] py-2 border border-[rgba(255,255,255,0.11)] rounded-full text-brandText bg-[rgba(255,255,255,0.04)] transition-all duration-200 hover:bg-[rgba(56,189,248,0.11)] hover:border-[rgba(56,189,248,0.28)]">
+      Free Audit Scan
+    </a>
+  </div>
+
+  <button id="mobile-menu-toggle" class="lg:hidden text-brandText focus:outline-none p-1" aria-label="Toggle Menu">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16m-7 6h7"/></svg>
+  </button>
+</nav>
+
+<div id="mobile-drawer" class="fixed inset-0 z-50 bg-brandBg transform translate-x-full transition-transform duration-300 lg:hidden flex flex-col p-6">
+  <div class="flex items-center justify-between pb-6 border-b border-[rgba(255,255,255,0.06)]">
+    <span class="font-syne text-lg font-extrabold logo-text-grad">Navigation Matrix</span>
+    <button id="mobile-drawer-close" class="text-muted hover:text-brandText text-2xl font-light">&times;</button>
+  </div>
+  <div class="flex flex-col gap-6 pt-8 text-lg font-syne">
+    <a href="index.html#services-matrix" class="mobile-link text-muted hover:text-brandText">Services Directory</a>
+    <a href="index.html#how-it-works" class="mobile-link text-muted hover:text-brandText">How It Works</a>
+    <a href="blog.html" class="mobile-link text-muted hover:text-brandText">Blogs</a>
+    <a href="pricing.html" class="mobile-link text-muted hover:text-brandText">Pricing</a>
+    <a href="visibl.html" class="mobile-link text-skyCustom font-medium flex items-center gap-2">
+      Visibl Score & Audit Tool &rarr;
+    </a>
+  </div>
+  <div class="mt-auto pt-6 border-t border-[rgba(255,255,255,0.06)] flex items-center justify-between">
+    <a href="https://www.linkedin.com/in/joshua-momanyi-a5b19a261/" target="_blank" class="text-muted hover:text-[#0a66c2] flex items-center gap-2 text-sm">
+      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg> Connecting Link
+    </a>
+    <a href="index.html#hero-audit" class="mobile-link text-xs font-medium px-4 py-2 border border-[rgba(255,255,255,0.11)] rounded-full text-brandText bg-[rgba(255,255,255,0.04)]">Free Audit</a>
+  </div>
+</div>
+
+<!-- Hero Section: Updated with dynamic wide widths and tight typographic grid -->
+<section id="hero-audit" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 sm:px-8 pt-28 pb-16 text-center max-w-6xl mx-auto">
+  <div class="inline-flex items-center gap-2 px-3.5 py-1.5 border border-[rgba(56,189,248,0.24)] rounded-full text-[11px] sm:text-xs tracking-widest text-skyCustom bg-[rgba(56,189,248,0.06)] mb-6 sm:mb-8">
+    <span class="w-1.5 h-1.5 rounded-full bg-skyCustom dot-pulse"></span>
+    DIGITAL ENGINE COMPANION AGENCY
+  </div>
+  
+  <h1 class="font-syne text-[36px] sm:text-[58px] md:text-[76px] lg:text-[86px] xl:text-[96px] font-extrabold leading-[0.94] md:leading-[0.90] tracking-tighterCustom text-brandText mb-6 max-w-5xl mx-auto">
+    Your business is <span class="grad-text">invisible online.</span> Let's fix it.
+  </h1>
+  
+  <p class="text-sm sm:text-base md:text-lg font-light text-muted max-w-[720px] leading-[1.6] sm:leading-[1.65] mb-8 sm:mb-10 mx-auto">
+    We leverage raw structural intelligence data to discover exactly why your business fails to appear to customers, then deploy our specialist team to implement immediate remedies.
+  </p>
+
+  <div class="w-full max-w-[500px] sm:max-w-[540px] mx-auto mb-[24px]">
+    <form onsubmit="event.preventDefault(); alert('Routing request to digital engineering interface...');" class="flex flex-col sm:flex-row gap-2 w-full">
+      <input type="text" placeholder="yourbusiness.com" required class="w-full bg-surface border border-[rgba(255,255,255,0.11)] text-brandText font-sans text-[14px] sm:text-[15px] px-[16px] h-[50px] sm:h-[52px] rounded-xl outline-none focus:border-skyCustom">
+      <button type="submit" class="w-full sm:w-auto h-[50px] sm:h-[52px] px-6 bg-gradient-to-br from-skyCustom to-violetCustom text-white rounded-xl font-syne text-[14px] sm:text-[15px] font-bold whitespace-nowrap hover:shadow-[0_8px_24px_rgba(56,189,248,0.25)] transition-all duration-200">
+        Scan free &rarr;
+      </button>
+    </form>
+  </div>
+
+  <div class="flex flex-wrap justify-center gap-4 sm:gap-6">
+    <span class="flex items-center gap-1 text-[12px] text-muted">
+      <svg class="w-3.5 h-3.5 text-skyCustom" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> No signup
+    </span>
+    <span class="flex items-center gap-1 text-[12px] text-muted">
+      <svg class="w-3.5 h-3.5 text-skyCustom" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> ~60 seconds
+    </span>
+    <span class="flex items-center gap-1 text-[12px] text-muted">
+      <svg class="w-3.5 h-3.5 text-skyCustom" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 11v-1m0-1V10m0.599-3h-1.198"/></svg> Always free
+    </span>
+    <span class="flex items-center gap-1 text-[12px] text-muted">
+      <svg class="w-3.5 h-3.5 text-skyCustom" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M16 3.13a4 4 0 010 7.75M21 21v-2a4 4 0 00-3-3.87"/></svg> 5,200+ scanned
+    </span>
+  </div>
+</section>
+
+<!-- Sections updated with larger max-w limits to reduce excessive side gaps on desktop -->
+<section id="how-it-works" class="relative z-10 px-4 sm:px-6 py-20 max-w-6xl mx-auto">
+  <p class="text-xs font-semibold tracking-widest text-skyCustom text-center mb-3 uppercase">HOW IT WORKS</p>
+  <h2 class="font-syne text-[26px] sm:text-[36px] md:text-[44px] font-extrabold text-brandText text-center tracking-tightCustom mb-4 leading-tight">
+    From Engine Diagnostics to Growth
+  </h2>
+  <p class="text-sm sm:text-base text-muted text-center max-w-[480px] mx-auto mb-12 leading-[1.6]">
+    We bridge programmatic auditing architecture with real agency specialists who work on your ecosystem daily.
+  </p>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[2px] bg-[rgba(255,255,255,0.06)] rounded-2xl overflow-hidden border border-[rgba(255,255,255,0.06)]">
+    <div class="bg-surface p-8 transition-all duration-200 hover:bg-[linear-gradient(135deg,rgba(56,189,248,0.07)_0%,rgba(56,189,248,0.01)_100%)]">
+      <div class="font-syne text-[38px] font-extrabold text-[rgba(255,255,255,0.09)] leading-none mb-3 tracking-tighterCustom">01</div>
+      <p class="font-syne text-15px font-bold text-brandText mb-2">Enter Your URL</p>
+      <p class="text-xs sm:text-sm text-muted leading-[1.5]">Get your instant AI presence report in 60 seconds flat with zero onboarding fields.</p>
+    </div>
+    <div class="bg-surface p-8 transition-all duration-200 hover:bg-[linear-gradient(135deg,rgba(56,189,248,0.07)_0%,rgba(56,189,248,0.01)_100%)]">
+      <div class="font-syne text-[38px] font-extrabold text-[rgba(255,255,255,0.09)] leading-none mb-3 tracking-tighterCustom">02</div>
+      <p class="font-syne text-15px font-bold text-brandText mb-2">Review the Score</p>
+      <p class="text-xs sm:text-sm text-muted leading-[1.5]">Instantly locate the deep technical breaking metrics across your local visibility assets.</p>
+    </div>
+    <div class="bg-surface p-8 transition-all duration-200 hover:bg-[linear-gradient(135deg,rgba(56,189,248,0.07)_0%,rgba(56,189,248,0.01)_100%)]">
+      <div class="font-syne text-[38px] font-extrabold text-[rgba(255,255,255,0.09)] leading-none mb-3 tracking-tighterCustom">03</div>
+      <p class="font-syne text-15px font-bold text-brandText mb-2">Get Custom Strategy</p>
+      <p class="text-xs sm:text-sm text-muted leading-[1.5]">Our structural engineers convert database tracking into highly readable campaign blueprints.</p>
+    </div>
+    <div class="bg-surface p-8 transition-all duration-200 hover:bg-[linear-gradient(135deg,rgba(56,189,248,0.07)_0%,rgba(56,189,248,0.01)_100%)]">
+      <div class="font-syne text-[38px] font-extrabold text-[rgba(255,255,255,0.09)] leading-none mb-3 tracking-tighterCustom">04</div>
+      <p class="font-syne text-15px font-bold text-brandText mb-2">Heavy Lifting Execution</p>
+      <p class="text-xs sm:text-sm text-muted leading-[1.5]">We execute structural improvements around the clock until your metrics reflect pure green stability.</p>
+    </div>
+  </div>
+</section>
+
+<section id="services-matrix" class="relative z-10 px-4 sm:px-6 py-20 max-w-6xl mx-auto">
+  <p class="text-xs font-semibold tracking-widest text-skyCustom text-center mb-3 uppercase">AGENCY ARCHITECTURE</p>
+  <h2 class="font-syne text-[26px] sm:text-[36px] md:text-[44px] font-extrabold text-brandText text-center tracking-tightCustom mb-4 leading-tight">
+    Our Strategic Core Hub
+  </h2>
+  <p class="text-sm sm:text-base text-muted text-center max-w-[480px] mx-auto mb-10 leading-[1.6]">
+    Toggle between our core agency branches to explore deep execution specifications designed for high growth.
+  </p>
+
+  <div class="flex flex-wrap justify-center gap-2 mb-8 bg-surface p-1.5 rounded-xl border border-[rgba(255,255,255,0.04)] max-w-2xl mx-auto">
+    <button onclick="switchTab('social')" id="btn-social" class="tab-btn active px-4 py-2 rounded-lg font-syne text-xs sm:text-sm font-semibold transition-all duration-150 whitespace-nowrap">
+      📱 Social Media
+    </button>
+    <button onclick="switchTab('seo')" id="btn-seo" class="tab-btn px-4 py-2 rounded-lg font-syne text-xs sm:text-sm font-semibold text-muted transition-all duration-150 whitespace-nowrap">
+      🔍 SEO & Copy
+    </button>
+    <button onclick="switchTab('reviews')" id="btn-reviews" class="tab-btn px-4 py-2 rounded-lg font-syne text-xs sm:text-sm font-semibold text-muted transition-all duration-150 whitespace-nowrap">
+      ⭐ Reputation
+    </button>
+    <button onclick="switchTab('ads')" id="btn-ads" class="tab-btn px-4 py-2 rounded-lg font-syne text-xs sm:text-sm font-semibold text-muted transition-all duration-150 whitespace-nowrap">
+      📊 Marketing Ads
+    </button>
+  </div>
+
+  <div id="tab-container" class="relative min-h-[300px]">
+    
+    <div id="tab-social" class="service-view grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+      <div class="md:col-span-7 space-y-4">
+        <h3 class="font-syne text-xl sm:text-2xl font-bold text-brandText">7-Platform Complete Brand Management</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          Our specialized creative wing builds complete, highly contextual asset frameworks for LinkedIn, Instagram, X (Twitter), TikTok, Facebook, Thread and YouTube concurrently. We operate on algorithmic distribution systems, eliminating missing content calendars.
+        </p>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-brandText pt-2">
+          <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-skyCustom"></span> Bespoke multi-format asset creation</li>
+          <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-skyCustom"></span> Active native community pacing</li>
+          <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-skyCustom"></span> Contextual baseline distribution loops</li>
+          <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-skyCustom"></span> Real-time data pipeline adjustment</li>
+        </ul>
+      </div>
+      <div class="md:col-span-5 bg-surface2 border border-[rgba(255,255,255,0.07)] p-6 rounded-2xl">
+        <span class="text-[11px] font-mono tracking-widest text-muted block mb-2">METRIC FOCUS</span>
+        <div class="text-3xl font-syne font-extrabold text-skyCustom mb-1">+142%</div>
+        <p class="text-xs text-muted leading-normal">Average programmatic user engagement lift identified across multi-channel consumer testing groups inside the initial 90 days of rollout.</p>
+      </div>
+    </div>
+
+    <div id="tab-seo" class="service-view hidden grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+      <div class="md:col-span-7 space-y-4">
+        <h3 class="font-syne text-xl sm:text-2xl font-bold text-brandText">Technical SEO Architecture & Dominance</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          We resolve structural framework indexing roadblocks, enhance Core Web Vitals parameters, and deploy systemic keyword clustering matrices. Our content creation pipeline delivers authoritative articles tailored to stay indexed within AI answers.
+        </p>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-brandText pt-2">
+          <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-violetCustom"></span> Deep automated map-pack indexing</li>
+          <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-violetCustom"></span> Contextual schema injection protocols</li>
+          <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-violetCustom"></span> Multi-layered backlink acquisition pipelines</li>
+          <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-violetCustom"></span> Structural taxonomy audits</li>
+        </ul>
+      </div>
+      <div class="md:col-span-5 bg-surface2 border border-[rgba(255,255,255,0.07)] p-6 rounded-2xl">
+        <span class="text-[11px] font-mono tracking-widest text-muted block mb-2">ORGANIC OUTCOME</span>
+        <div class="text-3xl font-syne font-extrabold text-violetCustom mb-1">Top 3</div>
+        <p class="text-xs text-muted leading-normal">Local map placement stability reached for primary transaction intent terms within competitive geographical target areas.</p>
+      </div>
+    </div>
+
+    <div id="tab-reviews" class="service-view hidden grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+      <div class="md:col-span-7 space-y-4">
+        <h3 class="font-syne text-xl sm:text-2xl font-bold text-brandText">Automated Closed-Loop Reputation Engineering</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          Turn your transaction engines into feedback generators. We deploy secure SMS and Email outreach integrations that systematically capture customer success stories and pipe them directly into leading local indexes while maintaining complete feedback filters.
+        </p>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-brandText pt-2">
+          <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-greenCustom"></span> API-triggered survey outreach layers</li>
+          <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-greenCustom"></span> Keyword-rich automated feedback replies</li>
+          <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-greenCustom"></span> Negative-sentiment deflection logic</li>
+          <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-greenCustom"></span> Trust validation stream embedding</li>
+        </ul>
+      </div>
+      <div class="md:col-span-5 bg-surface2 border border-[rgba(255,255,255,0.07)] p-6 rounded-2xl">
+        <span class="text-[11px] font-mono tracking-widest text-muted block mb-2">SOCIAL ENGINE TRUST</span>
+        <div class="text-3xl font-syne font-extrabold text-greenCustom mb-1">4.9★</div>
+        <p class="text-xs text-muted leading-normal">Average score standard sustained for partners utilizing our structural customer verification notification workflows.</p>
+      </div>
+    </div>
+
+    <div id="tab-ads" class="service-view hidden grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+      <div class="md:col-span-7 space-y-4">
+        <h3 class="font-syne text-xl sm:text-2xl font-bold text-brandText">High-Impact Performance Acquisition Channels</h3>
+        <p class="text-sm text-muted leading-relaxed">
+          Stop bleeding capital on untracked clicks. We construct data-driven advertising matrices across Meta, Google, and LinkedIn ad platforms managed specifically by strictly calibrated Customer Acquisition Cost (CAC) thresholds and deep conversion-funnel analytics.
+        </p>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-brandText pt-2">
+          <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-amberCustom"></span> Dynamic pixel-level behavioral tracking</li>
+          <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-amberCustom"></span> Automated asset variance split testing</li>
+          <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-amberCustom"></span> High-intent landing funnel optimization</li>
+          <li class="flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-amberCustom"></span> Precise target account mapping lists</li>
+        </ul>
+      </div>
+      <div class="md:col-span-5 bg-surface2 border border-[rgba(255,255,255,0.07)] p-6 rounded-2xl">
+        <span class="text-[11px] font-mono tracking-widest text-muted block mb-2">EFFICIENCY METRIC</span>
+        <div class="text-3xl font-syne font-extrabold text-amberCustom mb-1">3.8x</div>
+        <p class="text-xs text-muted leading-normal">Blended return on advertising commitment achieved through systematic optimization of baseline target customer metrics.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="blog" class="relative z-10 px-4 sm:px-6 py-20 max-w-6xl mx-auto">
+  <p class="text-xs font-semibold tracking-widest text-skyCustom text-center mb-3 uppercase">KNOWLEDGE ARCHIVE</p>
+  <h2 class="font-syne text-[26px] sm:text-[36px] md:text-[44px] font-extrabold text-brandText text-center tracking-tightCustom mb-4 leading-tight">
+    Strategic Industry Analysis
+  </h2>
+  <p class="text-sm sm:text-base text-muted text-center max-w-[480px] mx-auto mb-12 leading-[1.6]">
+    Read architectural technical deep-dives focused on modern conversion engineering and algorithm updates.
+  </p>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <div class="premium-card p-6 rounded-2xl flex flex-col justify-between">
+      <div>
+        <span class="text-[10px] font-semibold text-skyCustom tracking-wider bg-[rgba(56,189,248,0.1)] border border-[rgba(56,189,248,0.22)] rounded-full px-2.5 py-0.5 inline-block mb-4">LEAD RETENTION</span>
+        <h3 class="font-syne text-base font-bold text-brandText mb-2.5 leading-snug">The Hidden Cost of Broken Social Links: Why SMEs Lose 20%+ of Warm Leads</h3>
+        <p class="text-xs text-muted leading-relaxed mb-4">Broken profile pathways drop structural user trust loops. Learn how mismatched layouts break cross-channel pipeline efficiency maps.</p>
+      </div>
+      <a href="#" class="text-xs text-skyCustom font-medium inline-flex items-center gap-1 hover:underline mt-auto">Read article &rarr;</a>
+    </div>
+
+    <div class="premium-card p-6 rounded-2xl flex flex-col justify-between">
+      <div>
+        <span class="text-[10px] font-semibold text-skyCustom tracking-wider bg-[rgba(56,189,248,0.1)] border border-[rgba(56,189,248,0.22)] rounded-full px-2.5 py-0.5 inline-block mb-4">REPUTATION LAYER</span>
+        <h3 class="font-syne text-base font-bold text-brandText mb-2.5 leading-snug">How to Structure an Automated Google Review Loop That Actually Works</h3>
+        <p class="text-xs text-muted leading-relaxed mb-4">Discover the event webhook triggers that automatically gather verified high-intent local customer feedback profiles smoothly.</p>
+      </div>
+      <a href="#" class="text-xs text-skyCustom font-medium inline-flex items-center gap-1 hover:underline mt-auto">Read article &rarr;</a>
+    </div>
+
+    <div class="premium-card p-6 rounded-2xl flex flex-col justify-between">
+      <div>
+        <span class="text-[10px] font-semibold text-skyCustom tracking-wider bg-[rgba(56,189,248,0.1)] border border-[rgba(56,189,248,0.22)] rounded-full px-2.5 py-0.5 inline-block mb-4">SEARCH FORECASTING</span>
+        <h3 class="font-syne text-base font-bold text-brandText mb-2.5 leading-snug">SGE & AI Search: How to Ensure Your Business Stays Searchable in 2026</h3>
+        <p class="text-xs text-muted leading-relaxed mb-4">As classic layouts shift toward generative answers, ensure your technical entity map references stay verified in structural databases.</p>
+      </div>
+      <a href="#" class="text-xs text-skyCustom font-medium inline-flex items-center gap-1 hover:underline mt-auto">Read article &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="relative z-10 px-4 sm:px-6 py-20 max-w-6xl mx-auto">
+  <p class="text-xs font-semibold tracking-widest text-skyCustom text-center mb-3 uppercase">INVESTMENT SCHEMAS</p>
+  <h2 class="font-syne text-[26px] sm:text-[36px] md:text-[44px] font-extrabold text-brandText text-center tracking-tightCustom mb-4 leading-tight">
+    Predictable Scale Retainers
+  </h2>
+  <p class="text-sm sm:text-base text-muted text-center max-w-[480px] mx-auto mb-12 leading-[1.6]">
+    Clear investment structures calibrated directly against execution velocity and target channel volume requirements.
+  </p>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-4">
+    <div class="premium-card p-7 rounded-2xl flex flex-col justify-between">
+      <div>
+        <h3 class="font-syne text-sm font-bold text-brandText mb-1">Standard Partner</h3>
+        <div class="font-syne text-[32px] font-extrabold tracking-tightCustom text-brandText mb-0.5">$999</div>
+        <p class="text-xs text-muted mb-5">per month, flat rate</p>
+        <ul class="space-y-3 border-t border-[rgba(255,255,255,0.06)] pt-4">
+          <li class="text-xs text-muted flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-greenCustom mt-1.5 flex-shrink-0"></span> <span>2 Managed Social Profiles</span>
+          </li>
+          <li class="text-xs text-muted flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-greenCustom mt-1.5 flex-shrink-0"></span> <span>On-page Technical SEO Fixes</span>
+          </li>
+          <li class="text-xs text-muted flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-greenCustom mt-1.5 flex-shrink-0"></span> <span>Reputation & Review Alerts</span>
+          </li>
+          <li class="text-xs text-muted flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-greenCustom mt-1.5 flex-shrink-0"></span> <span>Monthly Comprehensive Audits</span>
+          </li>
+        </ul>
+      </div>
+      <button class="w-full mt-6 py-2.5 border border-[rgba(255,255,255,0.11)] rounded-lg font-syne text-xs font-bold text-brandText bg-transparent hover:bg-[rgba(56,189,248,0.1)] transition-colors duration-150">
+        Deploy Retainer
+      </button>
+    </div>
+
+    <div class="premium-card featured-plan-card p-7 rounded-2xl flex flex-col justify-between relative">
+      <div>
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 text-[9px] font-semibold tracking-wider text-skyCustom bg-brandBg border border-skyCustom rounded-full px-3 py-0.5">
+          MOST POPULAR
+        </div>
+        <h3 class="font-syne text-sm font-bold text-brandText mb-1">Growth Partner</h3>
+        <div class="font-syne text-[32px] font-extrabold tracking-tightCustom text-brandText mb-0.5">$1,999</div>
+        <p class="text-xs text-muted mb-5">per month, flat rate</p>
+        <ul class="space-y-3 border-t border-[rgba(255,255,255,0.06)] pt-4">
+          <li class="text-xs text-muted flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-greenCustom mt-1.5 flex-shrink-0"></span> <span>4 Managed Social Profiles</span>
+          </li>
+          <li class="text-xs text-muted flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-greenCustom mt-1.5 flex-shrink-0"></span> <span>Bi-weekly Strategic Copy Engine</span>
+          </li>
+          <li class="text-xs text-muted flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-greenCustom mt-1.5 flex-shrink-0"></span> <span>Complete Review Loop Setups</span>
+          </li>
+          <li class="text-xs text-muted flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-greenCustom mt-1.5 flex-shrink-0"></span> <span>Google & Meta Spend Oversight</span>
+          </li>
+          <li class="text-xs text-muted flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-greenCustom mt-1.5 flex-shrink-0"></span> <span>Dedicated Team Slack Channel</span>
+          </li>
+        </ul>
+      </div>
+      <button class="w-full mt-6 py-2.5 bg-gradient-to-br from-skyCustom to-violetCustom text-white rounded-lg font-syne text-xs font-bold hover:shadow-[0_4px_16px_rgba(56,189,248,0.2)] transition-all duration-150">
+        Deploy Retainer
+      </button>
+    </div>
+
+    <div class="premium-card p-7 rounded-2xl flex flex-col justify-between">
+      <div>
+        <h3 class="font-syne text-sm font-bold text-brandText mb-1">Complete Takeover</h3>
+        <div class="font-syne text-[32px] font-extrabold tracking-tightCustom text-brandText mb-0.5">$3,499</div>
+        <p class="text-xs text-muted mb-5">per month, flat rate</p>
+        <ul class="space-y-3 border-t border-[rgba(255,255,255,0.06)] pt-4">
+          <li class="text-xs text-muted flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-greenCustom mt-1.5 flex-shrink-0"></span> <span>Full Ecosystem Ownership</span>
+          </li>
+          <li class="text-xs text-muted flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-greenCustom mt-1.5 flex-shrink-0"></span> <span>Weekly Organic Search Articles</span>
+          </li>
+          <li class="text-xs text-muted flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-greenCustom mt-1.5 flex-shrink-0"></span> <span>Active Ad Scale Optimization</span>
+          </li>
+          <li class="text-xs text-muted flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-greenCustom mt-1.5 flex-shrink-0"></span> <span>Weekly Custom AI Presence Scanning</span>
+          </li>
+        </ul>
+      </div>
+      <button class="w-full mt-6 py-2.5 border border-[rgba(255,255,255,0.11)] rounded-lg font-syne text-xs font-bold text-brandText bg-transparent hover:bg-[rgba(56,189,248,0.1)] transition-colors duration-150">
+        Deploy Retainer
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<!-- Footer -->
+<footer class="relative z-10 border-t border-[rgba(255,255,255,0.06)] bg-[#060810] py-16 px-4 sm:px-6 md:px-12">
+  <div class="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 md:gap-8">
+    
+    <!-- Brand & Description -->
+    <div class="flex flex-col gap-5 md:col-span-1 md:pr-4">
+      <a href="index.html" class="font-syne text-[22px] font-extrabold text-white tracking-tight">
+        Visibl
+      </a>
+      <p class="text-sm text-muted leading-relaxed">
+        Calgary-based digital marketing for small businesses that want to grow — SEO, email, Google Business, reputation management, chatbots, and lead generation.
+      </p>
+    </div>
+
+    <!-- Services -->
+    <div class="flex flex-col gap-6">
+      <h4 class="font-syne text-[11px] font-bold text-muted tracking-widest uppercase">Services</h4>
+      <nav class="flex flex-col gap-3.5">
+        <a href="#" class="text-[13px] sm:text-sm text-brandText hover:text-white transition-colors duration-200">SEO blog posts</a>
+        <a href="#" class="text-[13px] sm:text-sm text-brandText hover:text-white transition-colors duration-200">Email marketing</a>
+        <a href="#" class="text-[13px] sm:text-sm text-brandText hover:text-white transition-colors duration-200">Google Business</a>
+        <a href="#" class="text-[13px] sm:text-sm text-brandText hover:text-white transition-colors duration-200">Reputation</a>
+        <a href="#" class="text-[13px] sm:text-sm text-brandText hover:text-white transition-colors duration-200">Websites & apps</a>
+      </nav>
+    </div>
+
+    <!-- Company -->
+    <div class="flex flex-col gap-6">
+      <h4 class="font-syne text-[11px] font-bold text-muted tracking-widest uppercase">Company</h4>
+      <nav class="flex flex-col gap-3.5">
+        <a href="#" class="text-[13px] sm:text-sm text-brandText hover:text-white transition-colors duration-200">Home</a>
+        <a href="#" class="text-[13px] sm:text-sm text-brandText hover:text-white transition-colors duration-200">Pricing</a>
+        <a href="#" class="text-[13px] sm:text-sm text-brandText hover:text-white transition-colors duration-200">Examples</a>
+        <a href="#" class="text-[13px] sm:text-sm text-brandText hover:text-white transition-colors duration-200">Preview</a>
+        <a href="#" class="text-[13px] sm:text-sm text-brandText hover:text-white transition-colors duration-200">Privacy policy</a>
+      </nav>
+    </div>
+
+    <!-- Get In Touch -->
+    <div class="flex flex-col gap-6">
+      <h4 class="font-syne text-[11px] font-bold text-muted tracking-widest uppercase">Get In Touch</h4>
+      <nav class="flex flex-col gap-3.5">
+        <a href="mailto:info@visibl.ca" class="text-[13px] sm:text-sm text-brandText hover:text-white transition-colors duration-200">info@visibl.ca</a>
+        <a href="#" class="text-[13px] sm:text-sm text-brandText hover:text-white transition-colors duration-200">visibl.ca</a>
+        <span class="text-[13px] sm:text-sm text-brandText">Calgary, AB</span>
+        <a href="#" class="text-[13px] sm:text-sm text-[#8ca8ff] hover:text-[#a5bcff] transition-colors duration-200 mt-1">Free audit &rarr;</a>
+      </nav>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  function switchTab(tabId) {
+    document.querySelectorAll('.service-view').forEach(view => {
+      view.classList.add('hidden');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.remove('active', 'text-brandText');
+      btn.classList.add('text-muted');
+    });
+    
+    const targetView = document.getElementById('tab-' + tabId);
+    const targetBtn = document.getElementById('btn-' + tabId);
+    
+    if(targetView && targetBtn) {
+      targetView.classList.remove('hidden');
+      targetBtn.classList.add('active', 'text-brandText');
+      targetBtn.classList.remove('text-muted');
+    }
+  }
+
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const closeBtn = document.getElementById('mobile-drawer-close');
+  const drawer = document.getElementById('mobile-drawer');
+  const links = document.querySelectorAll('.mobile-link');
+
+  function openDrawer() { drawer.classList.remove('translate-x-full'); }
+  function closeDrawer() { drawer.classList.add('translate-x-full'); }
+
+  if(toggleBtn && closeBtn && drawer) {
+    toggleBtn.addEventListener('click', openDrawer);
+    closeBtn.addEventListener('click', closeDrawer);
+    links.forEach(l => l.addEventListener('click', closeDrawer));
+  }
+
+  const cur = document.getElementById('cur');
+  const ring = document.getElementById('cur-ring');
+  
+  if(cur && ring) {
+    window.addEventListener('mousemove', (e) => {
+      cur.style.left = e.clientX + 'px';
+      cur.style.top = e.clientY + 'px';
+      setTimeout(() => {
+        ring.style.left = e.clientX + 'px';
+        ring.style.top = e.clientY + 'px';
+      }, 40);
+    });
+    
+    document.querySelectorAll('a, button, input').forEach(elem => {
+      elem.addEventListener('mouseenter', () => {
+        cur.style.transform = 'translate(-50%, -50%) scale(1.6)';
+        ring.style.width = '46px';
+        ring.style.height = '46px';
+      });
+      elem.addEventListener('mouseleave', () => {
+        cur.style.transform = 'translate(-50%, -50%) scale(1)';
+        ring.style.width = '34px';
+        ring.style.height = '34px';
+      });
+    });
+  }
+</script>
+</body>
+</html>

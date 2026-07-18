@@ -1,0 +1,82 @@
+Role & Objective
+You are an expert frontend developer and UI/UX designer. I am providing you with the base HTML, CSS, and JavaScript for a dark-themed, sleek AI analysis landing page ("Visibl Digital"). Your task is to completely refactor the content, flow, and animations of this site based on the step-by-step instructions below.
+
+Global Styling & Development Rules
+
+Theme: Strictly maintain the current dark, sleek, glassy theme, typography, and CSS variables.
+
+Animations: Introduce highly engaging, modern ("crazy") animations. Use IntersectionObserver for scroll reveals (e.g., elements sliding up, fading in, or scaling into place as they enter the viewport). Add dynamic hover effects to cards and buttons.
+
+Responsiveness: Mobile responsiveness is absolute key. Ensure all grids, carousels, and forms scale perfectly on small screens.
+
+1. Hero Section
+
+Maintain the overall aesthetic but remove the URL scanner from this section entirely.
+
+Headline: Stop Being a Best-Kept Secret.
+
+Sub-headline: Visibl Digital helps brands turn dormant online spaces into active, thriving customer communities.
+
+CTA Button: "Let's Talk" - Ensure this triggers a mailto:joshua@visibl.digital action.
+
+2. Services Section
+
+Headline: Specialized Visibility Services
+
+Body: You run the business; we make sure people see it.
+
+Services: Create a modern grid with 4 cards for the following services.
+
+Social Media Management: Keeping your pages active, engaging, and growing so you stay top-of-mind with your customers.
+
+Content Production: High-quality, custom visuals and posts tailored specifically to your brand’s voice and audience.
+
+Website SEO & Copy: Sharpening your website's messaging and search ranking so when people look for you, they actually find you.
+
+Google Business & Review Management: Optimizing your local footprint and managing your reputation to turn searchers into buyers.
+
+Icons: Do NOT use generic AI emojis. Create custom SVG icons for each service and style them with the specific sky-blue hex code matching the current mouse-glow effect.
+
+3. Online Presence Scan & Score Section (New Placement)
+
+Place the URL scanning functionality (previously in the Hero) directly after the Services section.
+
+Logic Update 1 (Scan Time): Modify the JavaScript progress bar animation to take 20 to 30 seconds to reach 100%, simulating a deep, thorough scan.
+
+Logic Update 2 (Form Modal): When the scan hits 100%, pop up the lead capture form. Change the copy inside the modal from "48 hours" to "24 hours".
+
+Logic Update 3 (Data Submission): Capture the initially entered URL as a Javascript variable. When the user submits the lead capture form, use JavaScript to format a mailto:info@visibl.digital link. The subject line OR the top of the email body MUST include the target URL they scanned, followed by all the form fields they filled out.
+
+4. The About Section
+
+Headline: Who is Behind Visibl Digital?
+
+Body: Hi, I'm Joshua. I specialize in helping founders step back from the day-to-day grind of managing their digital presence. My goal is simple: handle the heavy lifting of your online visibility so you can focus entirely on running and expanding your business.
+
+5. Testimonials Section
+
+Build a sleek, auto-sliding carousel/marquee containing 6 testimonial cards. Use the glassmorphism styling for the cards. Provide placeholder text for the 6 clients for now.
+
+6. Final CTA Section
+
+Headline: Ready to Get Visible?
+
+Body: No pushy sales calls. Just clear communication and actual results.
+
+CTA Button: "Email Me Directly" linking to mailto:joshua@visibl.digital.
+
+7. Knowledge Archive Section
+
+Update the existing blog/resources section headline to: "Strategic Industry Analysis".
+
+8. Footer Section
+
+Maintain the logo.
+
+Tagline Change: "A partner passionate about SME’s online presence and growth, building foundations for sustainable organic visibility and lead capture."
+
+Services Links: Update to match the 4 new services (Social Media Management, Content Production, Website SEO & Copy, Google Business & Review Management).
+
+Free Audit Link: Add a "Free Audit" link in the footer. When clicked, this should bypass the scanning animation and open the audit form modal directly.
+
+Please output the fully updated, refactored HTML, CSS, and JS code. Ensure the JavaScript correctly handles the form data parsing and mailto generation.

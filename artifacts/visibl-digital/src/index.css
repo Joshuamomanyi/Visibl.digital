@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-brand-bg: #060810;
+  --color-surface: #0c0f18;
+  --color-surface-2: #131825;
+  --color-surface-3: #1a2133;
+  --color-brand-text: #eef0f6;
+  --color-muted: #6b7494;
+  --color-sky-custom: #38bdf8;
+  --color-sky-2-custom: #0ea5e9;
+  --color-violet-custom: #7c5cfc;
+  --color-green-custom: #22d17a;
+  --color-amber-custom: #f5a623;
+
+  --font-sans: "DM Sans", sans-serif;
+  --font-syne: "Syne", sans-serif;
+
+  --tracking-tighter-custom: -0.04em;
+  --tracking-tight-custom: -0.03em;
+}
+
+:root {
+  --bg: #060810;
+  --surface: #0c0f18;
+  --surface2: #131825;
+  --surface3: #1a2133;
+  --border: rgba(255, 255, 255, 0.06);
+  --border2: rgba(255, 255, 255, 0.11);
+  --text: #eef0f6;
+  --muted: #6b7494;
+  --sky: #38bdf8;
+  --sky2: #0ea5e9;
+  --sky-dim: rgba(56, 189, 248, 0.11);
+  --sky-border: rgba(56, 189, 248, 0.28);
+  --violet: #7c5cfc;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  opacity: .4;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: linear-gradient(rgba(56, 189, 248, .022) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, .022) 1px, transparent 1px);
+  background-size: 56px 56px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.grad-text {
+  background: linear-gradient(135deg, var(--sky) 0%, var(--violet) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.logo-text-grad {
+  background: linear-gradient(135deg, #fff 20%, var(--sky));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.premium-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: background .25s, border-color .25s, transform .22s, box-shadow .25s;
+}
+
+.premium-card:hover {
+  background: linear-gradient(135deg, rgba(56, 189, 248, .11) 0%, rgba(56, 189, 248, .03) 100%) !important;
+  border-color: var(--sky-border) !important;
+  box-shadow: 0 0 28px rgba(56, 189, 248, .09);
+  transform: translateY(-3px);
+}
+
+.featured-plan-card {
+  border-color: var(--sky);
+  background: linear-gradient(135deg, rgba(56, 189, 248, .05) 0%, var(--surface) 100%);
+  transition: background .25s, border-color .25s, transform .22s, box-shadow .25s;
+}
+
+.featured-plan-card:hover {
+  background: linear-gradient(135deg, rgba(56, 189, 248, .18) 0%, rgba(124, 92, 252, .07) 100%) !important;
+  border-color: var(--sky) !important;
+  box-shadow: 0 0 40px rgba(56, 189, 248, .16);
+  transform: translateY(-4px);
+}
+
+@keyframes pulse-custom {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .5; transform: scale(1.1); }
+}
+
+.dot-pulse {
+  animation: pulse-custom 2s infinite;
+}
+
+.tab-btn.active {
+  background: rgba(56, 189, 248, 0.11);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: #eef0f6;
+}
+
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.marquee-left {
+  animation: marquee-left 30s linear infinite;
+}
+
+.marquee-right {
+  animation: marquee-right 30s linear infinite;
+}

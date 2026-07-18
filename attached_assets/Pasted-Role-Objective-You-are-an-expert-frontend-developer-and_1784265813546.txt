@@ -1,0 +1,76 @@
+Role & Objective
+You are an expert frontend developer and UI/UX designer. I am providing you with the base HTML, CSS, and JavaScript for a dark-themed, sleek AI analysis landing page. I also have several image assets attached. Your task is to refactor this single-page application into a high-end Social Media Marketing Agency (SMMA) website while keeping the exact visual identity, CSS variables, and futuristic styling of the original code.
+
+1. Global Styling & Assets
+
+Keep all existing CSS variables, including the --bg, --surface, --sky, and --violet colors.
+
+Maintain the 'Syne' and 'DM Sans' typography.
+
+Integrate the attached image "visibl.png" as the primary logo replacement in the navigation bar and footer.
+
+Reference "Visibl website.jpg" and "Visibl scanner.jpg" as hero or section background accents if appropriate to enhance the dark aesthetic.
+
+Use "visibl.ca footer_2.png" to stylize or replace the current footer layout.
+
+2. Navigation Updates
+
+Locate the <nav> section.
+
+Change the main menu links to: Services, Examples, Blog, and Pricing.
+
+3. Hero Section & Lead Magnet Flow
+
+Update the main <h1> and subheadline to reflect a premium SMMA focusing on scaling brands and dominating social media.
+
+Keep the URL input field, but change the scan button text to: "Send my free audit request".
+
+Crucial JavaScript Logic Change: Currently, entering a URL and clicking the button triggers a scanning animation, followed immediately by the results screen. You must change this flow. When the user clicks "Send my free audit request", run the scanning animation exactly as it is. However, when the progress bar reaches 100%, do not show the results screen. Instead, trigger a new lead capture modal.
+
+4. The Lead Capture Modal
+
+Design a new modal that pops up after the scan completes. Use the existing .modal CSS classes for styling.
+
+Title: Get your free audit
+
+Tagline: Tell us about your business. We’ll review your online presence and send a full audit within 48 hours — no cost, no commitment.
+
+Form Fields Required:
+
+Your name (Text input)
+
+Business name (Text input)
+
+Email address (Email input)
+
+Phone number (Tel input)
+
+Business type (Text input)
+
+Select your industry (Dropdown/Select with standard options)
+
+Biggest goal right now (Textarea)
+
+Style these inputs using the existing .m-inp class to keep them consistent with the dark theme. Add a prominent submit button using the .m-submit gradient styling.
+
+5. Services Section (Replacing "What We Scan" / Pillars)
+
+Remove the current "Six dimensions" grid section.
+
+Create a new section titled "Our Services" using the .sec-h2 class.
+
+Implement a 3-column grid (or 3 distinct feature cards) utilizing the .pillar-card or .step hover effects for the following SMMA offerings:
+
+Social Media Management: Content creation, daily scheduling, and platform management.
+
+Content Production: Graphic design and short-form video creation.
+
+Social Strategy & Consulting: Deep audits, competitor analysis, and custom marketing roadmaps.
+
+6. Pricing Section Integration
+
+Update the pricing grid to reflect typical SMMA retainer tiers rather than SaaS software tiers.
+
+Use the attached file "Visibl price.jpg" as a design reference to format this section, maintaining the .plan.featured highlight effect for the middle tier.
+
+Please generate the complete, updated HTML, CSS, and JS reflecting all of these structural and logical changes in one cohesive file.
