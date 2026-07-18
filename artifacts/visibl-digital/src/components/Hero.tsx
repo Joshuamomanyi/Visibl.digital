@@ -1,6 +1,10 @@
 import React from 'react';
 
 export function Hero() {
+  const scrollToScan = () => {
+    document.getElementById('scan')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <>
       <div className="absolute top-[4%] left-1/2 -translate-x-1/2 w-[320px] sm:w-[560px] h-[320px] sm:h-[560px] rounded-full pointer-events-none blur-[60px] sm:blur-[80px] bg-[radial-gradient(circle,rgba(56,189,248,0.09)_0%,transparent_70%)] z-0"></div>
@@ -11,22 +15,22 @@ export function Hero() {
           <span className="w-1.5 h-1.5 rounded-full bg-sky-custom dot-pulse"></span>
           DIGITAL ENGINE COMPANION AGENCY
         </div>
-        
+
         <h1 className="font-syne text-[40px] sm:text-[64px] md:text-[80px] lg:text-[96px] xl:text-[110px] font-extrabold leading-[1] md:leading-[0.95] tracking-tighter-custom text-brand-text mb-6 max-w-5xl mx-auto">
           Stop Being a <br />
           <span className="grad-text">Best-Kept Secret.</span>
         </h1>
-        
+
         <p className="text-sm sm:text-base md:text-lg font-light text-muted max-w-[720px] leading-[1.6] sm:leading-[1.65] mb-10 mx-auto">
           Visibl Digital helps brands turn dormant online spaces into active, thriving customer communities.
         </p>
 
-        <a 
-          href="mailto:joshua@visibl.digital"
-          className="inline-flex items-center justify-center h-[50px] px-8 bg-gradient-to-br from-sky-custom to-violet-custom text-white rounded-xl font-syne text-[15px] font-bold whitespace-nowrap hover:shadow-[0_8px_24px_rgba(56,189,248,0.25)] transition-all duration-200"
+        <button
+          onClick={scrollToScan}
+          className="inline-flex items-center justify-center h-[50px] px-8 bg-gradient-to-br from-sky-custom to-violet-custom text-white rounded-xl font-syne text-[15px] font-bold whitespace-nowrap hover:shadow-[0_8px_24px_rgba(56,189,248,0.25)] transition-all duration-200 cursor-pointer"
         >
           Let's Talk &rarr;
-        </a>
+        </button>
       </section>
     </>
   );
