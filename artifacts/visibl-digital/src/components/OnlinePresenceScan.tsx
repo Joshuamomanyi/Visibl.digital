@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Globe, Grid, Search, Star, BarChart3, X, CheckCircle2 } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import { Globe, Grid, Search, Star, BarChart3, X, CheckCircle2, ArrowLeft } from 'lucide-react';
 
 const scanItems = [
   { id: 1, label: "Website health", desc: "Speed, SEO, mobile, broken links, SSL", icon: <Globe className="w-6 h-6" />, color: "text-sky-custom" },
@@ -30,7 +31,7 @@ export function OnlinePresenceScan() {
     goal: ''
   });
 
-  // Body scroll lock
+  // Body scroll lock management
   useEffect(() => {
     if (showLeadModal || isScanning) {
       document.body.style.overflow = 'hidden';
@@ -42,7 +43,7 @@ export function OnlinePresenceScan() {
     };
   }, [showLeadModal, isScanning]);
 
-  // Custom event listener for Footer / About "Free Audit" links
+  // Event listeners to open/close modal cleanly
   useEffect(() => {
     const handleOpenModal = () => {
       setShowLeadModal(true);
@@ -50,8 +51,24 @@ export function OnlinePresenceScan() {
       setShowSuccess(false);
       setSubmitError('');
     };
+
+    const handleCloseModal = () => {
+      setShowLeadModal(false);
+      setShowSuccess(false);
+      setSubmitError('');
+    };
+
     window.addEventListener('open-audit-modal', handleOpenModal);
-    return () => window.removeEventListener('open-audit-modal', handleOpenModal);
+    window.addEventListener('close-audit-modal', handleCloseModal);
+    window.addEventListener('hashchange', handleCloseModal);
+    window.addEventListener('popstate', handleCloseModal);
+
+    return () => {
+      window.removeEventListener('open-audit-modal', handleOpenModal);
+      window.removeEventListener('close-audit-modal', handleCloseModal);
+      window.removeEventListener('hashchange', handleCloseModal);
+      window.removeEventListener('popstate', handleCloseModal);
+    };
   }, []);
 
   // Scan progress interval
@@ -160,7 +177,7 @@ export function OnlinePresenceScan() {
             />
             <button
               type="submit"
-              className="w-full sm:w-auto h-[52px] px-6 bg-gradient-to-br from-sky-custom to-violet-custom text-white rounded-xl font-syne text-[14px] sm:text-[15px] font-bold whitespace-nowrap hover:shadow-[0_8px_24px_rgba(56,189,248,0.25)] transition-all duration-200"
+              className="w-full sm:w-auto h-[52px] px-6 bg-gradient-to-br from-sky-custom to-violet-custom text-white rounded-xl font-syne text-[14px] sm:text-[15px] font-bold whitespace-nowrap hover:shadow-[0_8px_24px_rgba(56,189,248,0.25)] transition-all duration-200 cursor-pointer"
             >
               Send my free audit request &rarr;
             </button>
@@ -177,9 +194,9 @@ export function OnlinePresenceScan() {
       </div>
 
       {/* ── Scanner Animation Overlay ── */}
-      {isScanning && (
+      {isScanning && createPortal(
         <div
-          style={{ zIndex: 99999 }}
+          style={{ zIndex: 100000 }}
           className="fixed inset-0 bg-brand-bg/95 backdrop-blur-xl flex flex-col items-center justify-center p-6 animate-in fade-in duration-300"
         >
           <div className="w-full max-w-lg mb-8">
@@ -219,37 +236,56 @@ export function OnlinePresenceScan() {
               </div>
             ))}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
-      {/* ── Lead Capture Modal ── */}
-      {showLeadModal && (
+      {/* ── Lead Capture Modal (Rendered via React Portal directly into body) ── */}
+      {showLeadModal && createPortal(
         <div
-          style={{ zIndex: 99999 }}
+          style={{ zIndex: 100000 }}
           className="fixed inset-0 flex items-center justify-center p-4 overflow-y-auto"
-          onClick={(e) => { if (e.target === e.currentTarget) closeModal(); }}
         >
-          {/* Backdrop */}
-          <div className="absolute inset-0 bg-[rgba(10,10,15,0.7)] backdrop-blur-[12px]" style={{ zIndex: 0 }} />
-
-          {/* Modal card */}
+          {/* Backdrop Blur & Semi-transparent dark background */}
           <div
-            style={{ position: 'relative', zIndex: 100000 }}
+            className="fixed inset-0 bg-[rgba(10,10,15,0.7)] backdrop-blur-[12px]"
+            style={{ zIndex: 100000 }}
+            onClick={closeModal}
+          />
+
+          {/* Modal Container Card */}
+          <div
+            style={{ position: 'relative', zIndex: 100001 }}
             className="w-full max-w-md bg-surface border border-[rgba(255,255,255,0.11)] rounded-2xl shadow-2xl animate-in fade-in zoom-in duration-300 my-6"
           >
             <div className="p-6 relative">
-              <button
-                onClick={closeModal}
-                className="absolute top-4 right-4 text-muted hover:text-brand-text transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
+
+              {/* Modal Header Bar with Back Arrow and Close button */}
+              <div className="flex items-center justify-between border-b border-[rgba(255,255,255,0.08)] pb-3.5 mb-5">
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-brand-text transition-colors py-1.5 px-3 rounded-lg bg-surface-2 border border-[rgba(255,255,255,0.08)] cursor-pointer group"
+                  aria-label="Back to homepage"
+                >
+                  <ArrowLeft className="w-4 h-4 text-sky-custom group-hover:-translate-x-0.5 transition-transform" />
+                  <span className="font-syne font-semibold">← Back</span>
+                </button>
+                <h3 className="font-syne text-base font-bold text-brand-text">Send Audit Request</h3>
+                <button
+                  type="button"
+                  onClick={closeModal}
+                  className="text-muted hover:text-brand-text transition-colors p-1 cursor-pointer"
+                  aria-label="Close modal"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
 
               <div className="text-center mb-6">
-                <div className="w-12 h-12 rounded-full bg-green-custom/10 text-green-custom flex items-center justify-center mx-auto mb-4">
+                <div className="w-12 h-12 rounded-full bg-green-custom/10 text-green-custom flex items-center justify-center mx-auto mb-3">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
-                <h3 className="font-syne text-2xl font-bold text-brand-text mb-2">Get your free audit</h3>
                 <p className="text-sm text-muted">
                   Tell us about your business. We'll review your online presence and send a full audit within 24 hours — no cost, no commitment.
                 </p>
@@ -265,8 +301,9 @@ export function OnlinePresenceScan() {
                     Our team is analyzing your presence and will email your report within 24 hours.
                   </p>
                   <button
+                    type="button"
                     onClick={closeModal}
-                    className="mt-8 h-11 px-8 bg-gradient-to-br from-sky-custom to-violet-custom text-white rounded-xl font-syne font-bold text-sm hover:shadow-[0_4px_20px_rgba(56,189,248,0.25)] transition-all"
+                    className="mt-8 h-11 px-8 bg-gradient-to-br from-sky-custom to-violet-custom text-white rounded-xl font-syne font-bold text-sm hover:shadow-[0_4px_20px_rgba(56,189,248,0.25)] transition-all cursor-pointer"
                   >
                     Close
                   </button>
@@ -355,7 +392,8 @@ export function OnlinePresenceScan() {
               )}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );

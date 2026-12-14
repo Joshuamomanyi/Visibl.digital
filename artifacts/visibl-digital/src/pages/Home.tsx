@@ -8,7 +8,6 @@ import { About } from '@/components/About';
 import { Testimonials } from '@/components/Testimonials';
 import { FinalCTA } from '@/components/FinalCTA';
 import { Blog } from '@/components/Blog';
-import { Pricing } from '@/components/Pricing';
 import { Footer } from '@/components/Footer';
 import { CustomCursor } from '@/components/CustomCursor';
 
@@ -26,7 +25,6 @@ export default function Home() {
         <Testimonials />
         <FinalCTA />
         <Blog />
-        <Pricing />
       </main>
       <Footer />
     </>

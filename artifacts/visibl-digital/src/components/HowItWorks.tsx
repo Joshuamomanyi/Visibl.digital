@@ -4,23 +4,23 @@ export function HowItWorks() {
   const steps = [
     {
       number: "01",
-      title: "Enter Your URL",
-      desc: "Get your instant AI presence report in 60 seconds flat with zero onboarding fields."
+      title: "Enter Your URL & Scan",
+      desc: "No account, no credit card. Just your website address."
     },
     {
       number: "02",
-      title: "Review the Score",
-      desc: "Instantly locate the deep technical breaking metrics across your local visibility assets."
+      title: "Agents run in parallel according",
+      desc: "Five Claude-powered agents scan website, social, SEO, reviews, and competitors simultaneously."
     },
     {
       number: "03",
-      title: "Get Custom Strategy",
+      title: "Receive score & Audit report",
       desc: "Our structural engineers convert database tracking into highly readable campaign blueprints."
     },
     {
       number: "04",
-      title: "Heavy Lifting Execution",
-      desc: "We execute structural improvements around the clock until your metrics reflect pure green stability."
+      title: "Customized Strategy & Execution",
+      desc: "Get an instant score breaking down your online visibility and technical diagnostic breakdown."
     }
   ];
 

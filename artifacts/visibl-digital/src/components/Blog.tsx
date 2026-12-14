@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
 
 const articles = [
   {
@@ -38,11 +37,8 @@ export function Blog() {
                 {article.tag}
               </span>
               <h3 className="font-syne text-base font-bold text-brand-text mb-2.5 leading-snug">{article.title}</h3>
-              <p className="text-xs text-muted leading-relaxed mb-4">{article.desc}</p>
+              <p className="text-xs text-muted leading-relaxed mb-0">{article.desc}</p>
             </div>
-            <a href="#" className="text-xs text-sky-custom font-medium inline-flex items-center gap-1 hover:underline mt-auto group">
-              Read article <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
-            </a>
           </div>
         ))}
       </div>

@@ -2,25 +2,21 @@ import React from 'react';
 import { Star } from 'lucide-react';
 
 const testimonialsRow1 = [
-  {
-    quote: "Joshua transformed our online presence completely. Within 3 months we were ranking on Google's first page.",
-    name: "Sarah M.",
-    title: "Restaurant Owner"
-  },
+
   {
     quote: "The social media management service is exceptional. Engagement went up 200% in the first 6 weeks.",
-    name: "Marcus T.",
+    name: "Samwel T.",
     title: "Retail Store Owner"
   },
   {
     quote: "I no longer worry about our reputation online. The review system Joshua set up runs itself.",
-    name: "Priya K.",
-    title: "Spa Owner"
+    name: "Serge V.",
+    title: "Medical center Owner"
   },
   {
     quote: "Finally found someone who actually delivers results, not just promises. Our calls have doubled.",
-    name: "Derek L.",
-    title: "HVAC Contractor"
+    name: "Margret S.",
+    title: "Fragrance Retailer"
   },
   {
     quote: "Visibl Digital helped us go from invisible to the top 3 in our local Google Maps search.",
@@ -29,8 +25,8 @@ const testimonialsRow1 = [
   },
   {
     quote: "The content they produce for us is on brand, consistent, and saves us hours every week.",
-    name: "Carlos R.",
-    title: "Fitness Studio Owner"
+    name: "Humphrey A.",
+    title: "Architecture company Owner"
   }
 ];
 
@@ -51,13 +47,13 @@ export function Testimonials() {
       </div>
 
       <div className="relative w-full flex flex-col gap-6 group/container">
-        
+
         {/* Row 1: Left */}
         <div className="flex w-fit hover:[animation-play-state:paused]">
           <div className="flex marquee-left gap-6 pr-6">
             {doubledRow1.map((item, idx) => (
-              <div 
-                key={idx} 
+              <div
+                key={idx}
                 className="bg-[rgba(12,15,24,0.8)] backdrop-blur-md border border-[rgba(255,255,255,0.08)] rounded-2xl p-6 min-w-[280px] sm:min-w-[320px] max-w-[320px] flex flex-col transition-transform hover:-translate-y-1 hover:border-sky-custom/30"
               >
                 <div className="flex gap-1 mb-4">
@@ -81,8 +77,8 @@ export function Testimonials() {
         <div className="flex w-fit hover:[animation-play-state:paused]">
           <div className="flex marquee-right gap-6 pr-6">
             {doubledRow2.map((item, idx) => (
-              <div 
-                key={idx} 
+              <div
+                key={idx}
                 className="bg-[rgba(12,15,24,0.8)] backdrop-blur-md border border-[rgba(255,255,255,0.08)] rounded-2xl p-6 min-w-[280px] sm:min-w-[320px] max-w-[320px] flex flex-col transition-transform hover:-translate-y-1 hover:border-violet-custom/30"
               >
                 <div className="flex gap-1 mb-4">
