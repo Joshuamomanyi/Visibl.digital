@@ -4,23 +4,23 @@ export function HowItWorks() {
   const steps = [
     {
       number: "01",
-      title: "Enter Your URL & Scan",
-      desc: "No account, no credit card. Just your website address."
+      title: "Free Audit",
+      desc: "Share your website so I can review your core online presence."
     },
     {
       number: "02",
-      title: "Agents run in parallel according",
-      desc: "Five Claude-powered agents scan website, social, SEO, reviews, and competitors simultaneously."
+      title: "I Show the Gaps",
+      desc: "I explain what is holding back Google visibility, reviews, response time or social activity."
     },
     {
       number: "03",
-      title: "Receive score & Audit report",
-      desc: "Our structural engineers convert database tracking into highly readable campaign blueprints."
+      title: "I Fix and Manage",
+      desc: "Local SEO, review workflows, and consistent social content are handled in an agreed plan."
     },
     {
       number: "04",
-      title: "Customized Strategy & Execution",
-      desc: "Get an instant score breaking down your online visibility and technical diagnostic breakdown."
+      title: "Monthly Report",
+      desc: "Receive a clear monthly summary of work completed and key changes to monitor."
     }
   ];
 
@@ -31,7 +31,7 @@ export function HowItWorks() {
         From Engine Diagnostics to Growth
       </h2>
       <p className="text-sm sm:text-base text-muted text-center max-w-[480px] mx-auto mb-12 leading-[1.6]">
-        We bridge programmatic auditing architecture with real agency specialists who work on your ecosystem daily.
+        I connect a clear audit with practical work you can understand and approve.
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[2px] bg-[rgba(255,255,255,0.06)] rounded-2xl overflow-hidden border border-[rgba(255,255,255,0.06)]">

@@ -1,19 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Nav } from '@/components/Nav';
 import { Footer } from '@/components/Footer';
 import { CustomCursor } from '@/components/CustomCursor';
-import { OnlinePresenceScan } from '@/components/OnlinePresenceScan';
-import { ArrowRight, CheckCircle2, Globe, Grid, Search, Star, Sparkles, BarChart3 } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Link } from 'wouter';
+import { GoogleBusinessIcon, SeoCopyIcon, SocialMediaIcon } from '@/components/ServiceIcons';
+import { SEO } from '@/components/SEO';
 
 // Data for Interactive Strategic Core Hub (Screenshot 2 Match)
 const coreHubBranches = [
   {
     id: 'seo',
-    icon: '🔍',
+    icon: <SeoCopyIcon className="w-6 h-6" />,
     label: 'SEO & Copy',
     title: 'Technical SEO Architecture & Dominance',
-    desc: 'We resolve structural framework indexing roadblocks, enhance Core Web Vitals parameters, and deploy systemic keyword clustering matrices. Our content creation pipeline delivers authoritative articles tailored to stay indexed within AI answer engines.',
+    desc: 'I review indexing concerns, Core Web Vitals information and the website structure that helps customers understand your services.',
     bullets: [
       'Deep automated map-pack indexing',
       'Multi-layered backlink acquisition pipelines',
@@ -21,15 +22,15 @@ const coreHubBranches = [
       'Structural taxonomy audits'
     ],
     outcomeBadge: 'ORGANIC OUTCOME',
-    outcomeMetric: 'Top 3',
-    outcomeDesc: 'Local map placement stability reached for primary transaction intent terms within competitive geographical target areas.'
+    outcomeMetric: 'TODO-DATA',
+    outcomeDesc: 'Outcome data must come from a verified project and an approved measurement period.'
   },
   {
     id: 'social',
-    icon: '📱',
+    icon: <SocialMediaIcon className="w-6 h-6" />,
     label: 'Social Media',
     title: 'Systemic Audience Growth & Channel Curation',
-    desc: 'Transform dormant social profiles into dynamic, high-engagement customer acquisition channels. We engineer platform-native content calendars and retention loops that turn passive viewers into loyal brand advocates.',
+    desc: 'I turn dormant or inconsistent social profiles into a practical publishing plan that uses real projects and approved customer information.',
     bullets: [
       'Cross-platform brand aesthetic synchronization',
       'Automated community interaction protocols',
@@ -37,15 +38,15 @@ const coreHubBranches = [
       'Algorithmic reach optimization'
     ],
     outcomeBadge: 'ENGAGEMENT RETENTION',
-    outcomeMetric: '4.8x',
-    outcomeDesc: 'Average increase in brand interaction velocity and follower retention within 90 days of execution.'
+    outcomeMetric: 'TODO-DATA',
+    outcomeDesc: 'Outcome data must come from a verified project and an approved measurement period.'
   },
   {
     id: 'reputation',
-    icon: '⭐',
+    icon: <GoogleBusinessIcon className="w-6 h-6" />,
     label: 'Reputation',
     title: 'Automated Review Capture & Trust Engine',
-    desc: 'Deploy event webhook triggers that automatically request and aggregate verified customer reviews. Build unstoppable social proof that elevates your Google Business Profile above local rivals.',
+    desc: 'I set up an ethical review-request and response process that is easy to monitor and respectful of customers.',
     bullets: [
       'Automated SMS & email review loops',
       'Google Business Profile verification optimization',
@@ -53,25 +54,9 @@ const coreHubBranches = [
       'Trust badge widget injection'
     ],
     outcomeBadge: 'REPUTATION METRIC',
-    outcomeMetric: '+310%',
-    outcomeDesc: 'Surge in verified 5-star Google review volume with 99.4% positive sentiment retention.'
-  },
-  {/*
-    id: 'ads',
-    icon: '📊',
-    label: 'Marketing Ads',
-    title: 'Precision Paid Acquisition & Conversion Funnels',
-    desc: 'Target high-intent local buyers with laser-focused ad creative and conversion-optimized landing pages. Every campaign is backed by real-time ROI tracking and granular attribution modeling.',
-    bullets: [
-      'Hyper-local geo-fenced ad targeting',
-      'High-converting landing page creation',
-      'A/B split testing on ad creative & copy',
-      'Full funnel attribution & ROAS tracking'
-    ],
-    outcomeBadge: 'CONVERSION GAIN',
-    outcomeMetric: '3.4x',
-    outcomeDesc: 'Higher return on ad spend (ROAS) compared to traditional agency unsegmented campaigns.'
-  */}
+    outcomeMetric: 'TODO-DATA',
+    outcomeDesc: 'Outcome data must come from a verified project and an approved measurement period.'
+  }
 ];
 
 // Deep-Dive Core Services Data
@@ -80,50 +65,50 @@ const fullServicesList = [
     id: 'social',
     title: 'Social Media Management',
     tag: 'BRAND CURATION',
-    icon: <Grid className="w-6 h-6 text-sky-custom" />,
-    overview: 'Dormant social channels cost businesses valuable customer trust. We maintain active, aesthetically unified social presences across Instagram, Facebook, LinkedIn, and TikTok to keep your brand top-of-mind.',
+    icon: <SocialMediaIcon className="w-6 h-6 text-sky-custom" />,
+    overview: 'Dormant social channels can weaken public trust. I maintain active, consistent social presences across approved platforms.',
     deliverables: [
       'Comprehensive content strategy & calendar design',
       'Custom graphics, video reels, and platform copy',
       'Community engagement & comment response loops',
       'Monthly growth analytics & audience insights'
     ],
-    keyMetric: 'Active top-of-mind brand awareness & 24/7 channel vitality'
+    keyMetric: 'TODO-DATA: verified profile activity and customer response outcomes'
   },
   {
     id: 'content',
     title: 'Content Production',
     tag: 'CREATIVE ENGINE',
-    icon: <Sparkles className="w-6 h-6 text-violet-custom" />,
-    overview: 'Generic stock imagery dilutes your market authority. We create bespoke visual assets, high-converting copy, and brand storytelling pieces designed to captivate local audiences and turn impressions into inquiries.',
+    icon: null,
+    overview: 'Generic imagery does not always explain a real business. I create practical visual assets and clear copy based on the work and information you approve.',
     deliverables: [
       'High-resolution visual asset creation & photo editing',
       'Short-form video content scripting & editing for Reels/TikTok',
       'Long-form thought leadership article writing',
       'Brand messaging guidelines & tone-of-voice alignment'
     ],
-    keyMetric: 'Elevated brand prestige & higher content engagement rates'
+    keyMetric: 'TODO-DATA: verified content and customer-engagement outcomes'
   },
   {
     id: 'seo',
     title: 'Website SEO & Copywriting',
     tag: 'SEARCH DOMINANCE',
-    icon: <Search className="w-6 h-6 text-sky-custom" />,
-    overview: 'A beautiful website is useless if nobody can find it. We optimize your website architecture, speed, and high-intent copy so your business ranks at the top of Google and generative AI search results.',
+    icon: <SeoCopyIcon className="w-6 h-6 text-sky-custom" />,
+    overview: 'A beautiful website is less useful if customers cannot understand or find it. I improve website structure, page clarity and relevant search information.',
     deliverables: [
       'On-page technical SEO & Core Web Vitals optimization',
       'Keyword research & competitor gap analysis',
       'High-intent sales copy rewrite for core service pages',
       'Generative AI search (SGE) schema markup injection'
     ],
-    keyMetric: 'Predictable organic traffic growth & top 3 keyword rankings'
+    keyMetric: 'TODO-DATA: verified traffic, search and service-page outcomes'
   },
   {
     id: 'reputation',
     title: 'Google Business & Review Management',
     tag: 'LOCAL TRUST LAYER',
-    icon: <Star className="w-6 h-6 text-amber-custom" />,
-    overview: 'Reviews are the single biggest factor in local consumer decisions. We implement automated review loops to gather verified 5-star Google reviews and optimize your Google Maps placement.',
+    icon: <GoogleBusinessIcon className="w-6 h-6 text-sky-custom" />,
+    overview: 'Reviews help customers evaluate your business. I set up a consistent, ethical review request and response process.',
     deliverables: [
       'Google Business Profile full optimization & weekly posts',
       'Automated customer review request webhooks & workflows',
@@ -137,18 +122,15 @@ const fullServicesList = [
 export default function ServicesPage() {
   const [activeTab, setActiveTab] = useState(0);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  const openAuditModal = () => {
-    window.dispatchEvent(new CustomEvent('open-audit-modal'));
-  };
-
   const selectedBranch = coreHubBranches[activeTab];
 
   return (
     <>
+      <SEO
+        title="Online Presence Services | Visibl Digital"
+        description="Local SEO, review management and social media for small businesses across Texas and the US."
+        path="/services"
+      />
       <CustomCursor />
       <Nav />
       <main className="w-full pt-28">
@@ -161,23 +143,24 @@ export default function ServicesPage() {
           </div>
 
           <h1 className="font-syne text-[36px] sm:text-[56px] md:text-[72px] font-extrabold leading-[1.05] tracking-tight-custom text-brand-text mb-6 max-w-4xl mx-auto">
-            Precision Digital Services Built for <br />
-            <span className="grad-text">Sustainable Scale.</span>
+            Practical Online Services for <br />
+            <span className="grad-text">Small Businesses.</span>
           </h1>
 
           <p className="text-sm sm:text-base md:text-lg text-muted max-w-[720px] mx-auto leading-[1.65] mb-10">
-            From automated review pipelines to SGE-ready technical SEO, we engineer visibility systems that transform dormant digital footprints into high-conversion growth engines.
+            I improve local search, review and social presence information so customers can find, trust and contact your business.
           </p>
 
           <div className="flex flex-wrap justify-center items-center gap-4">
-            <button
-              onClick={openAuditModal}
+            <Link
+              href="/audit"
               className="inline-flex items-center gap-2 h-12 px-7 bg-gradient-to-br from-sky-custom to-violet-custom text-white rounded-xl font-syne font-bold text-sm hover:shadow-[0_8px_24px_rgba(56,189,248,0.25)] transition-all cursor-pointer"
             >
               Get Free Audit Scan &rarr;
-            </button>
+            </Link>
             <a
-              href="mailto:joshua@visibl.digital?subject=Inquiry%3A%20Visibl%20Digital%20Services"
+              href="mailto:info@visibl.digital?subject=Inquiry%3A%20Visibl%20Digital%20Services"
+              data-sound="success"
               className="inline-flex items-center gap-2 h-12 px-7 border border-[rgba(255,255,255,0.12)] bg-surface text-brand-text hover:bg-surface-2 rounded-xl font-syne font-bold text-sm transition-all"
             >
               Book a Call
@@ -208,7 +191,9 @@ export default function ServicesPage() {
                     : 'text-muted hover:text-brand-text hover:bg-surface/50'
                   }`}
               >
-                <span>{branch.icon}</span>
+                <span className={`transition-colors ${activeTab === index ? 'text-sky-custom' : 'text-muted'}`}>
+                  {branch.icon}
+                </span>
                 <span>{branch.label}</span>
               </button>
             ))}
@@ -277,9 +262,11 @@ export default function ServicesPage() {
                       {item.tag}
                     </span>
                     <div className="flex items-center gap-3 mb-4">
-                      <div className="p-3 rounded-2xl bg-surface-2 border border-[rgba(255,255,255,0.08)]">
-                        {item.icon}
-                      </div>
+                      {item.icon && (
+                        <div className="p-3 rounded-2xl bg-surface-2 border border-[rgba(255,255,255,0.08)]">
+                          {item.icon}
+                        </div>
+                      )}
                       <h3 className="font-syne text-2xl font-bold text-brand-text">{item.title}</h3>
                     </div>
                     <p className="text-sm text-muted leading-relaxed mb-6">{item.overview}</p>
@@ -305,21 +292,18 @@ export default function ServicesPage() {
                     </ul>
                   </div>
 
-                  <button
-                    onClick={openAuditModal}
+                  <Link
+                    href="/audit"
                     className="w-full py-3.5 px-6 rounded-xl bg-surface-2 hover:bg-surface-3 border border-[rgba(255,255,255,0.12)] text-brand-text font-syne text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer"
                   >
                     <span>Request Audit For This Service</span>
                     <ArrowRight className="w-4 h-4 text-sky-custom" />
-                  </button>
+                  </Link>
                 </div>
               </div>
             ))}
           </div>
         </section>
-
-        {/* ── EMBEDDED AUDIT SCANNER ── */}
-        <OnlinePresenceScan />
 
         {/* ── CONTACT CTA BANNER ── */}
         <section className="relative z-10 px-4 sm:px-6 py-20 max-w-5xl mx-auto">
@@ -331,14 +315,15 @@ export default function ServicesPage() {
               Partner with Visibl Digital to build a predictable, automated customer acquisition framework for your business.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <button
-                onClick={openAuditModal}
-                className="h-12 px-8 bg-gradient-to-br from-sky-custom to-violet-custom text-white rounded-xl font-syne font-bold text-sm hover:shadow-[0_8px_24px_rgba(56,189,248,0.25)] transition-all cursor-pointer"
+              <Link
+                href="/audit"
+                className="inline-flex items-center justify-center h-12 px-8 bg-gradient-to-br from-sky-custom to-violet-custom text-white rounded-xl font-syne font-bold text-sm hover:shadow-[0_8px_24px_rgba(56,189,248,0.25)] transition-all cursor-pointer"
               >
                 Request Free Audit &rarr;
-              </button>
+              </Link>
               <a
                 href="mailto:info@visibl.digital"
+                data-sound="success"
                 className="h-12 px-8 bg-surface-2 border border-[rgba(255,255,255,0.12)] text-brand-text rounded-xl font-syne font-bold text-sm hover:bg-surface-3 transition-all flex items-center"
               >
                 Contact Team Direct

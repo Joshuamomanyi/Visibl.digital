@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 export function CustomCursor() {
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -59,24 +60,27 @@ export function CustomCursor() {
 
   if (!isVisible) return null;
 
-  return (
+  return createPortal(
     <>
       <div 
-        className="fixed w-[9px] h-[9px] bg-sky-custom rounded-full pointer-events-none z-[9999] mix-blend-screen transition-transform duration-100 ease-out"
+        className="fixed w-[9px] h-[9px] rounded-full pointer-events-none z-[100003] transition-transform duration-100 ease-out"
         style={{ 
           left: `${position.x}px`, 
           top: `${position.y}px`,
+          backgroundColor: 'var(--cursor-dot)',
           transform: `translate(-50%, -50%) scale(${isPointer ? 1.5 : 1})`
         }}
       />
       <div 
-        className="fixed w-[34px] h-[34px] border-[1.5px] border-[rgba(56,189,248,0.38)] rounded-full pointer-events-none z-[9998] transition-all duration-200 ease-out"
+        className="fixed w-[34px] h-[34px] border-[1.5px] rounded-full pointer-events-none z-[100002] transition-all duration-200 ease-out"
         style={{ 
           left: `${position.x}px`, 
           top: `${position.y}px`,
+          borderColor: 'var(--cursor-ring)',
           transform: `translate(-50%, -50%) scale(${isPointer ? 1.5 : 1})`
         }}
       />
-    </>
+    </>,
+    document.body
   );
 }

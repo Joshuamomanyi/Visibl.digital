@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Nav } from '@/components/Nav';
 import { Footer } from '@/components/Footer';
 import { CustomCursor } from '@/components/CustomCursor';
 import { ArrowRight, BookOpen, Clock, Tag, X, CheckCircle2, ArrowLeft, Send } from 'lucide-react';
 import { Link } from 'wouter';
+import { SEO } from '@/components/SEO';
 
 export interface Article {
   id: string;
@@ -29,13 +30,13 @@ const articlesData: Article[] = [
     id: 'broken-social-links',
     tag: 'LEAD RETENTION',
     category: 'Lead Retention',
-    title: 'The Hidden Cost of Broken Social Links: Why SMEs Lose 20%+ of Warm Leads',
+    title: 'Why Broken Social Links Can Cost Small Businesses Warm Leads',
     readTime: '5 min read',
     desc: 'Broken profile pathways drop structural user trust loops. Learn how mismatched layouts break cross-channel pipeline efficiency maps.',
-    serviceLink: '/services#social',
+    serviceLink: '/services/social-media-management',
     serviceName: 'Social Media Management',
     fullContent: {
-      intro: 'When a potential buyer clicks from your Instagram bio or Facebook page to your website and encounters a broken URL, broken landing page, or slow layout, over 80% never return.',
+      intro: 'When a potential buyer clicks from your social profile to a broken or confusing destination, the extra step can interrupt the contact process. A working, consistent path helps preserve trust and momentum.',
       section1Title: '1. The Trust Drop-off Pipeline',
       section1Content: 'Cross-platform traffic expects zero friction. Modern consumers treat broken profile links as a signal of an inactive or unorganized business. Aligning your profile URLs with dedicated, fast-loading landing pages preserves lead momentum.',
       section2Title: '2. Fixing the Social Multi-Touch Attribution Loop',
@@ -54,18 +55,18 @@ const articlesData: Article[] = [
     title: 'How to Structure an Automated Google Review Loop That Actually Works',
     readTime: '8 min read',
     desc: 'Discover the event webhook triggers that automatically gather verified high-intent local customer feedback profiles smoothly.',
-    serviceLink: '/services#reputation',
+    serviceLink: '/services/review-management',
     serviceName: 'Google Business & Review Management',
     fullContent: {
-      intro: 'Relying on manual requests for Google reviews results in stagnant ratings. High-performing local SMEs automate review acquisition at the exact moment of peak customer satisfaction.',
+      intro: 'Relying only on manual requests can make review collection inconsistent. A local SME can use a timely, ethical workflow that invites honest feedback after a completed job.',
       section1Title: '1. Timing Webhooks for Peak Satisfaction',
-      section1Content: 'Sending a review request within 15 minutes of service completion increases opt-in rates by over 340%. Automated webhook integration triggers SMS and email prompts seamlessly without staff effort.',
+      section1Content: 'Sending a review request after a clear service-completion point gives the customer a sensible moment to respond. An automated webhook can send SMS and email prompts consistently without extra manual effort.',
       section2Title: '2. Sentiment Filtering & Google Map-Pack Impact',
-      section2Content: 'Consistent 5-star review velocity is the #1 ranking factor for Google Maps local 3-pack placement in competitive markets.',
+      section2Content: 'A consistent review profile can support stronger local trust signals and improve the information homeowners use to compare roofing businesses.',
       keyTakeaways: [
-        'Automate review triggers directly from POS or CRM webhooks.',
-        'Always respond to reviews within 24 hours to signal active management.',
-        'Embed Google review widgets directly on service pages to boost conversions.'
+        'Automate review triggers from a verified service-completion point.',
+        'Respond to reviews consistently and accurately.',
+        'Use a clear review path on relevant service pages.'
       ]
     }
   },
@@ -76,7 +77,7 @@ const articlesData: Article[] = [
     title: 'SGE & AI Search: How to Ensure Your Business Stays Searchable in 2026',
     readTime: '12 min read',
     desc: 'As classic layouts shift toward generative answers, ensure your technical entity map references stay verified in structural databases.',
-    serviceLink: '/services#seo',
+    serviceLink: '/services/local-seo',
     serviceName: 'Website SEO & Copywriting',
     fullContent: {
       intro: 'Search engines no longer just list blue links; AI engines synthesize direct answers from structured, verified business entity databases.',
@@ -85,7 +86,7 @@ const articlesData: Article[] = [
       section2Title: '2. Contextual Topic Clusters over Keyword Stuffing',
       section2Content: 'AI answer engines favor authoritative, deeply connected topic clusters over isolated keywords. Building technical entity matrices keeps your brand indexed at the top.',
       keyTakeaways: [
-        'Inject full Organization, LocalBusiness, and Service JSON-LD schema.',
+        'Inject accurate Organization and Service JSON-LD schema.',
         'Publish comprehensive FAQ sections formatted for direct AI extraction.',
         'Maintain consistent NAP (Name, Address, Phone) data across all web entity nodes.'
       ]
@@ -97,17 +98,17 @@ const articlesData: Article[] = [
     category: 'SEO Architecture',
     title: 'Local Map-Pack Domination: Technical Entity Verification Protocol',
     readTime: '7 min read',
-    desc: 'A breakdown of local geo-tagging, schema markup, and Google Business profile authority signals for top 3 rankings.',
-    serviceLink: '/services#reputation',
+    desc: 'A breakdown of local citations, profile information and Google Business profile checks.',
+    serviceLink: '/services/review-management',
     serviceName: 'Google Business & Review Management',
     fullContent: {
-      intro: 'The local Google 3-Pack captures over 60% of all local transaction intent clicks. Securing your spot requires systematic entity verification.',
+      intro: 'Local search information can influence whether a homeowner chooses which business to contact. Accurate entity information helps people compare businesses consistently.',
       section1Title: '1. Geo-Targeted Citation Consistency',
       section1Content: 'Discrepancies in address formats or phone numbers confuse search algorithms and drop map rankings. Systemic citation scrubbing restores local search trust.',
       section2Title: '2. Localized Content & Geo-Tagged Assets',
       section2Content: 'Publishing weekly Google Business updates with geotagged images and hyper-local keywords signals continuous active operations in your target area.',
       keyTakeaways: [
-        'Audit name, address, and phone consistency across 50+ local directories.',
+        'Audit name, address and phone consistency across relevant local directories.',
         'Upload authentic, geotagged service photos directly to Google Business.',
         'Optimize business categories to cover primary and secondary services.'
       ]
@@ -120,7 +121,7 @@ const articlesData: Article[] = [
     title: 'Converting Cold Visitors into Retained Community Members',
     readTime: '6 min read',
     desc: 'How to design high-friction lead capture systems that feel natural and yield higher opt-in conversion rates.',
-    serviceLink: '/services#content',
+    serviceLink: '/services/social-media-management',
     serviceName: 'Content Production',
     fullContent: {
       intro: 'Driving traffic without a retention framework wastes marketing dollars. Learn how high-growth brands turn first-time visitors into long-term subscribers.',
@@ -142,10 +143,10 @@ const articlesData: Article[] = [
     title: 'Core Web Vitals & Page Speed: The Invisible Conversion Killer',
     readTime: '9 min read',
     desc: 'Why page speed directly impacts Google rankings and user bounce rates, and how to optimize assets for sub-second loads.',
-    serviceLink: '/services#seo',
+    serviceLink: '/services/local-seo',
     serviceName: 'Website SEO & Copywriting',
     fullContent: {
-      intro: 'Every additional second a website takes to load decreases conversions by 7%. Page speed is both a direct Google ranking factor and a critical user experience metric.',
+      intro: 'A slow website can add friction before a visitor reaches your services or contact details. Page speed is also a practical user-experience and search-performance concern.',
       section1Title: '1. Minimizing Largest Contentful Paint (LCP)',
       section1Content: 'Optimizing heavy images, eliminating render-blocking scripts, and utilizing modern CSS frameworks like Tailwind dramatically reduces LCP under 1.5 seconds.',
       section2Title: '2. Eliminating Cumulative Layout Shift (CLS)',
@@ -165,14 +166,6 @@ export default function BlogPage() {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [subscribedSuccess, setSubscribedSuccess] = useState(false);
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  const openAuditModal = () => {
-    window.dispatchEvent(new CustomEvent('open-audit-modal'));
-  };
-
   const filteredArticles = activeCategory === 'All Topics'
     ? articlesData
     : articlesData.filter((art) => art.category === activeCategory);
@@ -186,6 +179,17 @@ export default function BlogPage() {
 
   return (
     <>
+      <SEO
+        title="Small Business Online Presence Blog | Visibl Digital"
+        description="Draft guidance for small businesses on local SEO, reviews, social media and AI search."
+        path="/blog"
+        robots="noindex, follow"
+      />
+      <SEO
+        title="Texas Roofing Digital Marketing Insights | Visibl Digital"
+        description="Read practical guidance on local SEO, reviews, social media and digital visibility for Texas roofing and home-service businesses."
+        path="/blog"
+      />
       <CustomCursor />
       <Nav />
       <main className="w-full pt-28">
@@ -256,7 +260,7 @@ export default function BlogPage() {
                     <ArrowRight className="w-4 h-4" />
                   </button>
                   <Link
-                    href="/services#seo"
+                    href="/services/local-seo"
                     className="text-xs text-sky-custom font-semibold hover:underline inline-flex items-center gap-1"
                   >
                     <span>Related Service: Website SEO & Copy &rarr;</span>
@@ -337,7 +341,7 @@ export default function BlogPage() {
                   Get Technical Growth Analyses Weekly
                 </h3>
                 <p className="text-xs sm:text-sm text-muted leading-relaxed">
-                  Join 1,200+ SME owners receiving actionable conversion blueprints, local algorithm updates, and agency methodologies.
+                  Receive practical updates on local SEO, reviews, social media and online presence. {/* TODO-DATA: confirm an approved newsletter format and subscriber count. */}
                 </p>
               </div>
 
@@ -467,15 +471,13 @@ export default function BlogPage() {
                   <span>Explore Service: {selectedArticle.serviceName} &rarr;</span>
                 </Link>
 
-                <button
-                  onClick={() => {
-                    setSelectedArticle(null);
-                    openAuditModal();
-                  }}
+                <Link
+                  href="/audit"
+                  onClick={() => setSelectedArticle(null)}
                   className="w-full sm:w-auto h-10 px-5 bg-gradient-to-br from-sky-custom to-violet-custom text-white rounded-xl font-syne font-bold text-xs hover:shadow-[0_4px_20px_rgba(56,189,248,0.25)] transition-all cursor-pointer"
                 >
                   Get Free Audit Scan
-                </button>
+                </Link>
               </div>
 
             </div>

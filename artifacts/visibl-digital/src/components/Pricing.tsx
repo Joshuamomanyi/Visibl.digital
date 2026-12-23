@@ -59,7 +59,7 @@ export function Pricing() {
             }`}
           >
             {plan.featured && (
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-sky-custom text-[10px] font-bold tracking-widest text-white px-3 py-1 rounded-full shadow-[0_0_12px_rgba(56,189,248,0.5)]">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-sky-custom text-[10px] font-bold tracking-widest text-[var(--sky-on)] px-3 py-1 rounded-full shadow-[0_0_12px_rgba(56,189,248,0.5)]">
                 {plan.badge}
               </div>
             )}

@@ -1,3 +1,22 @@
-<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="180" height="180" rx="36" fill="#FF3C00"/>
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="left" x1="89" y1="180" x2="238" y2="373" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#39D9F4"/>
+      <stop offset="1" stop-color="#2E8CF2"/>
+    </linearGradient>
+    <linearGradient id="check" x1="126" y1="408" x2="287" y2="477" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3A9EF5"/>
+      <stop offset="1" stop-color="#7A55F5"/>
+    </linearGradient>
+    <linearGradient id="arrow" x1="312" y1="176" x2="416" y2="104" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2E84F2"/>
+      <stop offset="1" stop-color="#39D9F4"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="100" fill="#020D10"/>
+  <path d="M72 180H108C144 180 164 193 181 221L238 337C244 349 242 364 233 372C223 381 209 381 199 368L136 252C119 220 101 199 72 180Z" fill="url(#left)"/>
+  <path d="M112 407C147 409 174 421 199 446L226 476C235 486 250 487 261 477C276 463 288 440 300 417L350 322C369 286 389 259 416 236L371 204C347 226 328 250 313 278L251 386C245 397 238 407 226 407C215 407 204 400 194 390L169 366C153 350 134 335 112 407Z" fill="url(#check)"/>
+  <path d="M289 170L416 102L432 80L432 118L436 238L409 222L385 225L361 200L340 235L310 256L289 170Z" fill="url(#arrow)"/>
+  <path d="M291 169L349 202L313 274L289 169Z" fill="#31B7F2"/>
+  <path d="M298 273L350 216L400 222L433 241L432 123L414 102L355 149L298 273Z" fill="#2C84F2"/>
 </svg>

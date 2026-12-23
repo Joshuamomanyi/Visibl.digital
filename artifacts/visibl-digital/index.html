@@ -1,18 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Visibl Digital — Premium SMMA Agency | SEO, Social Media & Reputation Management</title>
-    <meta name="description" content="Calgary's leading SMMA agency. We help small businesses dominate search, social media, and reputation. Get your free digital audit today." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F5F7FB" />
+    <script>
+      (function () {
+        var theme = 'light';
+        try {
+          var savedTheme = localStorage.getItem('visibl-theme');
+          if (savedTheme === 'dark' || savedTheme === 'light') theme = savedTheme;
+          var savedSound = localStorage.getItem('visibl-sfx');
+          document.documentElement.setAttribute('data-sfx', savedSound === 'off' ? 'off' : 'on');
+        } catch (error) {
+          document.documentElement.setAttribute('data-sfx', 'on');
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelector('meta[name="theme-color"]').setAttribute(
+          'content',
+          theme === 'dark' ? '#0A1128' : '#F5F7FB',
+        );
+      })();
+    </script>
+    <title>Small Business SEO & Social Media | Visibl Digital</title>
+    <meta name="description" content="I help SMEs get found, trusted and chosen online with local SEO, reviews and social media across Texas and the US." />
     <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="Visibl Digital — Premium SMMA Agency | SEO, Social Media & Reputation Management" />
-    <meta property="og:description" content="Calgary's leading SMMA agency. We help small businesses dominate search, social media, and reputation. Get your free digital audit today." />
+    <meta property="og:title" content="Small Business SEO & Social Media | Visibl Digital" />
+    <meta property="og:description" content="I help SMEs get found, trusted and chosen online with local SEO, reviews and social media across Texas and the US." />
+    <meta property="og:image" content="https://visibl.digital/og/home.svg" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Visibl Digital — Premium SMMA Agency | SEO, Social Media & Reputation Management" />
-    <meta name="twitter:description" content="Calgary's leading SMMA agency. We help small businesses dominate search, social media, and reputation. Get your free digital audit today." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="twitter:title" content="Small Business SEO & Social Media | Visibl Digital" />
+    <meta name="twitter:description" content="I help SMEs get found, trusted and chosen online with local SEO, reviews and social media across Texas and the US." />
+    <meta name="twitter:image" content="https://visibl.digital/og/home.svg" />
+    <link rel="canonical" href="https://visibl.digital/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Visibl Digital",
+        "url": "https://visibl.digital/",
+        "telephone": "+19786502203",
+        "email": "info@visibl.digital",
+        "description": "I help small and medium-sized businesses get found, trusted and chosen online through local SEO, review management and social media, serving small and medium-sized businesses across Texas and the US.",
+        "areaServed": [
+          { "@type": "Country", "name": "United States" },
+          { "@type": "State", "name": "Texas" }
+        ],
+        "sameAs": ["https://www.linkedin.com/in/joshua-momanyi-a5b19a261/"]
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261223" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">

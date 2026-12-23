@@ -1,0 +1,43 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "buildCommand": "pnpm --filter @workspace/visibl-digital build",
+  "outputDirectory": "artifacts/visibl-digital/dist/public",
+  "rewrites": [
+    {
+      "source": "/services",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/industries",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/connecting-link",
+      "destination": "/audit",
+      "permanent": true
+    },
+    {
+      "source": "/services/seo",
+      "destination": "/services/local-seo",
+      "permanent": true
+    },
+    {
+      "source": "/services/reviews",
+      "destination": "/services/review-management",
+      "permanent": true
+    },
+    {
+      "source": "/services/social",
+      "destination": "/services/social-media-management",
+      "permanent": true
+    },
+    {
+      "source": "/audit/",
+      "destination": "/audit",
+      "permanent": true
+    }
+  ]
+}

@@ -43,28 +43,19 @@ export function OnlinePresenceScan() {
     };
   }, [showLeadModal, isScanning]);
 
-  // Event listeners to open/close modal cleanly
+  // Close the lead modal when navigating away from the scanner.
   useEffect(() => {
-    const handleOpenModal = () => {
-      setShowLeadModal(true);
-      setScannedUrl('Manual Request');
-      setShowSuccess(false);
-      setSubmitError('');
-    };
-
     const handleCloseModal = () => {
       setShowLeadModal(false);
       setShowSuccess(false);
       setSubmitError('');
     };
 
-    window.addEventListener('open-audit-modal', handleOpenModal);
     window.addEventListener('close-audit-modal', handleCloseModal);
     window.addEventListener('hashchange', handleCloseModal);
     window.addEventListener('popstate', handleCloseModal);
 
     return () => {
-      window.removeEventListener('open-audit-modal', handleOpenModal);
       window.removeEventListener('close-audit-modal', handleCloseModal);
       window.removeEventListener('hashchange', handleCloseModal);
       window.removeEventListener('popstate', handleCloseModal);
@@ -158,9 +149,9 @@ export function OnlinePresenceScan() {
         <p className="text-xs font-semibold tracking-widest text-sky-custom text-center mb-3 uppercase">
           ONLINE PRESENCE SCANNER
         </p>
-        <h2 className="font-syne text-[28px] sm:text-[36px] md:text-[44px] font-extrabold text-brand-text text-center tracking-tight-custom mb-4 leading-tight">
+        <h1 className="font-syne text-[28px] sm:text-[36px] md:text-[44px] font-extrabold text-brand-text text-center tracking-tight-custom mb-4 leading-tight">
           See How You Show Up Online
-        </h2>
+        </h1>
         <p className="text-sm sm:text-base text-muted text-center max-w-[480px] mx-auto mb-10 leading-[1.6]">
           Enter your business URL and we'll analyse your entire digital footprint.
         </p>
@@ -173,11 +164,11 @@ export function OnlinePresenceScan() {
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               required
-              className="w-full bg-surface border border-[rgba(255,255,255,0.11)] text-brand-text font-sans text-[14px] sm:text-[15px] px-[16px] h-[52px] rounded-xl outline-none focus:border-sky-custom focus:ring-1 focus:ring-sky-custom transition-all"
+              className="w-full min-w-0 sm:flex-1 bg-surface border border-[rgba(255,255,255,0.11)] text-brand-text font-sans text-[14px] sm:text-[15px] px-[16px] h-[52px] rounded-xl outline-none focus:border-sky-custom focus:ring-1 focus:ring-sky-custom transition-all"
             />
             <button
               type="submit"
-              className="w-full sm:w-auto h-[52px] px-6 bg-gradient-to-br from-sky-custom to-violet-custom text-white rounded-xl font-syne text-[14px] sm:text-[15px] font-bold whitespace-nowrap hover:shadow-[0_8px_24px_rgba(56,189,248,0.25)] transition-all duration-200 cursor-pointer"
+              className="flex w-full sm:w-auto sm:shrink-0 min-h-[52px] h-auto items-center justify-center px-4 sm:px-6 py-3 text-center bg-gradient-to-br from-sky-custom to-violet-custom text-white rounded-xl font-syne text-[14px] sm:text-[15px] font-bold leading-tight whitespace-normal hover:shadow-[0_8px_24px_rgba(56,189,248,0.25)] transition-all duration-200 cursor-pointer"
             >
               Send my free audit request &rarr;
             </button>
@@ -185,7 +176,7 @@ export function OnlinePresenceScan() {
         </div>
 
         <div className="flex flex-wrap justify-center gap-4 sm:gap-6 mt-4">
-          {['No signup', '<60 seconds', 'Always free', '200+ scanned'].map((badge) => (
+          {['No signup', 'Short process', 'Always free', 'No cost'].map((badge) => (
             <span key={badge} className="flex items-center gap-1.5 text-[12px] text-muted">
               <CheckCircle2 className="w-3.5 h-3.5 text-sky-custom" /> {badge}
             </span>
@@ -266,7 +257,7 @@ export function OnlinePresenceScan() {
                   type="button"
                   onClick={closeModal}
                   className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-brand-text transition-colors py-1.5 px-3 rounded-lg bg-surface-2 border border-[rgba(255,255,255,0.08)] cursor-pointer group"
-                  aria-label="Back to homepage"
+                  aria-label="Back to scanner"
                 >
                   <ArrowLeft className="w-4 h-4 text-sky-custom group-hover:-translate-x-0.5 transition-transform" />
                   <span className="font-syne font-semibold">← Back</span>
@@ -287,7 +278,7 @@ export function OnlinePresenceScan() {
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <p className="text-sm text-muted">
-                  Tell us about your business. We'll review your online presence and send a full audit within 24 hours — no cost, no commitment.
+                  Tell me about your business. I will review your online presence and send a free audit when the review is complete.
                 </p>
               </div>
 
@@ -298,7 +289,7 @@ export function OnlinePresenceScan() {
                   </div>
                   <h4 className="font-syne text-xl font-bold text-brand-text mb-3">Audit Request Received.</h4>
                   <p className="text-sm text-muted leading-relaxed">
-                    Our team is analyzing your presence and will email your report within 24 hours.
+                    I can review your presence and send the report after the information is complete.
                   </p>
                   <button
                     type="button"

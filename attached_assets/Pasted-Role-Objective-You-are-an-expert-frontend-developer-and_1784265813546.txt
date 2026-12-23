@@ -11,7 +11,7 @@ Integrate the attached image "visibl.png" as the primary logo replacement in the
 
 Reference "Visibl website.jpg" and "Visibl scanner.jpg" as hero or section background accents if appropriate to enhance the dark aesthetic.
 
-Use "visibl.ca footer_2.png" to stylize or replace the current footer layout.
+Use the existing footer image asset to stylize or replace the current footer layout.
 
 2. Navigation Updates
 
